@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 import { useApp } from '../../state/AppData';
 import { Header, s, useFs } from '../../ui/kit';
@@ -25,9 +25,10 @@ export default function More() {
       <Header />
       <ScrollView>
         <Text accessibilityRole="header" style={[s.h1, { color: c.ink, paddingHorizontal: 18, fontSize: fs(28) }]}>{t('more.title')}</Text>
-        <View style={{ margin: 18, padding: 18, borderRadius: 16, borderWidth: 1, borderColor: c.line, borderTopWidth: 6, borderTopColor: '#009861', gap: 6 }}>
+        <View style={{ margin: 18, padding: 18, borderRadius: 16, borderWidth: 1, borderColor: c.line, borderTopWidth: 6, borderTopColor: '#009861', gap: 6, backgroundColor: '#fff' }}>
+          <Image source={require('../../../assets/logo.png')} accessibilityLabel={t('a11y.logo')} style={{ width: 150, height: 139, alignSelf: 'center', resizeMode: 'contain', marginBottom: 8 }} />
           <Text style={{ fontWeight: '700', color: '#2469a5', fontSize: fs(15), textAlign: 'center' }}>{t('more.tagline')}</Text>
-          <Text style={{ color: c.mute, fontSize: fs(14), textAlign: 'center' }}>{t('more.about')}</Text>
+          <Text style={{ color: '#4d5a52', fontSize: fs(14), textAlign: 'center' }}>{t('more.about')}</Text>
         </View>
         <LinkRow title={t('more.volunteer')} sub={t('more.volunteerSub')} onPress={() => openWeb(LINKS.volunteer)} />
         <LinkRow title={t('more.donate')} sub={t('more.donateSub')} onPress={() => openWeb(LINKS.donate)} />

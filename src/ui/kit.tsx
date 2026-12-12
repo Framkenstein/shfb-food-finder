@@ -1,25 +1,25 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useApp } from '../state/AppData';
 import { statusText } from '../core/i18n';
 import type { Row } from './sites';
 import { HOTLINE } from '../config';
 import { callNumber } from './actions';
-import { brand } from './theme';
 
 /** Font size scale: large text setting bumps everything ~20%. Also respects the phone's own text size. */
 export function useFs() { const { big } = useApp(); return (n: number) => Math.round(n * (big ? 1.2 : 1)); }
 
 export function Header() {
   const { colors: c, lang, setLang, t } = useApp();
+  const dark = c.bg !== '#ffffff';
   const insets = useSafeAreaInsets();
   return (
     <View style={[s.header, { paddingTop: insets.top + 6, backgroundColor: c.bg }]}>
-      {/* TODO: brand logo PNG from the brand toolkit (assets/logo.png) */}
-      <View accessible accessibilityRole="header" accessibilityLabel={t('a11y.logo')} style={{ flex: 1 }}>
-        <Text style={{ color: brand.matisse, fontWeight: '800', fontSize: 15 }}>Second Harvest</Text>
-        <Text style={{ color: c.green, fontWeight: '700', fontSize: 12 }}>Food Bank · Santa Cruz County</Text>
+      <View style={{ flex: 1, flexDirection: 'row' }}>
+        {/* Logo from the Second Harvest brand toolkit. White pad in dark mode so the colors read. */}
+        <Image source={require('../../assets/logo.png')} accessibilityLabel={t('a11y.logo')} accessibilityRole="image"
+          style={{ width: 62, height: 58, resizeMode: 'contain', backgroundColor: dark ? '#fff' : 'transparent', borderRadius: 12 }} />
       </View>
       <View accessibilityRole="radiogroup" accessibilityLabel={t('a11y.langSwitch')} style={[s.lang, { borderColor: c.line }]}>
         {(['en', 'es'] as const).map(l => (
