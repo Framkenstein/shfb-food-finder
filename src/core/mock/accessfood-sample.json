@@ -1,0 +1,690 @@
+{
+ "_comment": "SAMPLE DATA in an ASSUMED AccessFood shape. Not real sites, hours or phone numbers.",
+ "regionId": 75,
+ "generatedAt": "2026-12-12T08:00:00Z",
+ "locations": [
+  {
+   "locationId": 1001,
+   "locationName": "Watsonville Community Pantry",
+   "address1": "215 Main St",
+   "city": "Watsonville",
+   "state": "CA",
+   "zipCode": "95076",
+   "latitude": 36.912,
+   "longitude": -121.756,
+   "phone": "831-555-0142",
+   "services": [
+    "Food Distribution",
+    "Diapers"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags",
+    "Walk Up"
+   ],
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "9:00 AM",
+     "endTime": "1:00 PM"
+    },
+    {
+     "dayOfWeek": "Wednesday",
+     "startTime": "9:00 AM",
+     "endTime": "1:00 PM"
+    },
+    {
+     "dayOfWeek": "Friday",
+     "startTime": "9:00 AM",
+     "endTime": "1:00 PM"
+    }
+   ],
+   "lastUpdated": "2026-12-01T17:00:00Z",
+   "isActive": true,
+   "exceptions": [
+    {
+     "date": "2026-12-25",
+     "isClosed": true,
+     "note": "Closed for Christmas",
+     "noteEs": "Cerrado por Navidad"
+    },
+    {
+     "date": "2027-01-01",
+     "isClosed": true,
+     "note": "Closed for New Year's Day",
+     "noteEs": "Cerrado por A\u00f1o Nuevo"
+    }
+   ]
+  },
+  {
+   "locationId": 1002,
+   "locationName": "Pajaro Valley Produce Drop",
+   "address1": "2601 E Lake Ave (Fairgrounds lot)",
+   "city": "Watsonville",
+   "state": "CA",
+   "zipCode": "95076",
+   "latitude": 36.925,
+   "longitude": -121.743,
+   "phone": "831-555-0188",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Mobile Produce",
+   "features": [
+    "Drive Through",
+    "No ID Required",
+    "Santa Cruz County Residents"
+   ],
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "10:00",
+     "endTime": "12:00",
+     "weeksOfMonth": "2nd & 4th"
+    }
+   ],
+   "lastUpdated": "2026-11-30T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1003,
+   "locationName": "Freedom Family Market",
+   "address1": "60 Airport Blvd",
+   "city": "Freedom",
+   "state": "CA",
+   "zipCode": "95019",
+   "latitude": 36.934,
+   "longitude": -121.787,
+   "phone": "831-555-0117",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags"
+   ],
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Tuesday",
+     "startTime": "14:00",
+     "endTime": "17:00"
+    },
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "14:00",
+     "endTime": "17:00"
+    }
+   ],
+   "lastUpdated": "2026-12-02T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1004,
+   "locationName": "Live Oak Neighborhood Pantry",
+   "address1": "1740 17th Ave",
+   "city": "Santa Cruz",
+   "state": "CA",
+   "zipCode": "95062",
+   "latitude": 36.978,
+   "longitude": -121.983,
+   "phone": "831-555-0163",
+   "services": [
+    "Food Distribution",
+    "Diapers"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags",
+    "Walk Up"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "09:00",
+     "endTime": "12:00"
+    },
+    {
+     "dayOfWeek": "Saturday",
+     "startTime": "09:00",
+     "endTime": "11:00",
+     "weeksOfMonth": "1st"
+    }
+   ],
+   "lastUpdated": "2026-12-01T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1005,
+   "locationName": "Downtown Community Meal",
+   "address1": "115 Cedar St",
+   "city": "Santa Cruz",
+   "state": "CA",
+   "zipCode": "95060",
+   "latitude": 36.973,
+   "longitude": -122.027,
+   "phone": "831-555-0101",
+   "services": [
+    "Hot/Cold Meal Program"
+   ],
+   "locationType": "Meal Site",
+   "features": [
+    "No ID Required",
+    "Seated Meal",
+    "Walk Up"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Sunday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Tuesday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Wednesday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Friday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Saturday",
+     "startTime": "11:30",
+     "endTime": "13:00"
+    }
+   ],
+   "lastUpdated": "2026-12-03T17:00:00Z",
+   "isActive": true,
+   "exceptions": [
+    {
+     "date": "2026-12-24",
+     "isClosed": false,
+     "startTime": "11:00",
+     "endTime": "12:00",
+     "note": "Early close for Christmas Eve",
+     "noteEs": "Cierre temprano por Nochebuena"
+    }
+   ]
+  },
+  {
+   "locationId": 1006,
+   "locationName": "Westside Senior Brown Bag",
+   "address1": "301 Bay St",
+   "city": "Santa Cruz",
+   "state": "CA",
+   "zipCode": "95060",
+   "latitude": 36.962,
+   "longitude": -122.04,
+   "phone": "831-555-0129",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Senior",
+   "features": [
+    "Seniors 60+",
+    "Santa Cruz County Residents",
+    "Walk Up"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "10:00",
+     "endTime": "11:30"
+    },
+    {
+     "dayOfWeek": "Wednesday",
+     "startTime": "10:00",
+     "endTime": "11:30"
+    }
+   ],
+   "lastUpdated": "2026-11-28T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1007,
+   "locationName": "Capitola Village Pantry",
+   "address1": "420 Capitola Ave",
+   "city": "Capitola",
+   "state": "CA",
+   "zipCode": "95010",
+   "latitude": 36.977,
+   "longitude": -121.954,
+   "phone": "831-555-0175",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "15:00",
+     "endTime": "18:00"
+    },
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "15:00",
+     "endTime": "18:00"
+    }
+   ],
+   "lastUpdated": "2026-12-01T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1008,
+   "locationName": "Aptos Community Pantry",
+   "address1": "7975 Soquel Dr",
+   "city": "Aptos",
+   "state": "CA",
+   "zipCode": "95003",
+   "latitude": 36.976,
+   "longitude": -121.9,
+   "phone": "831-555-0136",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags",
+    "Walk Up"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Tuesday",
+     "startTime": "10:00",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "10:00",
+     "endTime": "12:00"
+    }
+   ],
+   "lastUpdated": "2026-11-30T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1009,
+   "locationName": "Scotts Valley Food Share",
+   "address1": "5 Victor Sq",
+   "city": "Scotts Valley",
+   "state": "CA",
+   "zipCode": "95066",
+   "latitude": 37.05,
+   "longitude": -122.013,
+   "phone": "831-555-0154",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags",
+    "Proof of Address"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Wednesday",
+     "startTime": "16:00",
+     "endTime": "18:00"
+    },
+    {
+     "dayOfWeek": "Saturday",
+     "startTime": "10:00",
+     "endTime": "12:00",
+     "weeksOfMonth": "Last"
+    }
+   ],
+   "lastUpdated": "2026-11-29T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1010,
+   "locationName": "Felton Mountain Pantry",
+   "address1": "6191 Hwy 9",
+   "city": "Felton",
+   "state": "CA",
+   "zipCode": "95018",
+   "latitude": 37.052,
+   "longitude": -122.073,
+   "phone": "831-555-0193",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Bring Your Own Bags"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "13:00",
+     "endTime": "16:00"
+    }
+   ],
+   "lastUpdated": "2026-12-01T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1011,
+   "locationName": "Boulder Creek Produce Drop",
+   "address1": "13200 Central Ave",
+   "city": "Boulder Creek",
+   "state": "CA",
+   "zipCode": "95006",
+   "latitude": 37.126,
+   "longitude": -122.121,
+   "phone": "831-555-0147",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Mobile Produce",
+   "features": [
+    "Drive Through",
+    "No ID Required",
+    "Santa Cruz County Residents"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Friday",
+     "startTime": "11:00",
+     "endTime": "13:00",
+     "weeksOfMonth": "1st & 3rd"
+    }
+   ],
+   "lastUpdated": "2026-11-27T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1012,
+   "locationName": "Corralitos Kids Pantry",
+   "address1": "1 Green Valley Rd (Green Valley School)",
+   "city": "Watsonville",
+   "state": "CA",
+   "zipCode": "95076",
+   "latitude": 36.989,
+   "longitude": -121.806,
+   "phone": "831-555-0111",
+   "services": [
+    "Food Distribution",
+    "Diapers"
+   ],
+   "locationType": "Kids",
+   "features": [
+    "Children Under 18",
+    "No ID Required"
+   ],
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "14:30",
+     "endTime": "16:00",
+     "effectiveEndDate": "2027-06-10"
+    }
+   ],
+   "lastUpdated": "2026-12-02T17:00:00Z",
+   "isActive": true,
+   "notes": "Runs during the school year.",
+   "notesEs": "Funciona durante el a\u00f1o escolar."
+  },
+  {
+   "locationId": 1013,
+   "locationName": "Watsonville Evening Meal",
+   "address1": "34 Rodriguez St",
+   "city": "Watsonville",
+   "state": "CA",
+   "zipCode": "95076",
+   "latitude": 36.909,
+   "longitude": -121.759,
+   "phone": "831-555-0158",
+   "services": [
+    "Hot/Cold Meal Program"
+   ],
+   "locationType": "Meal Site",
+   "features": [
+    "No ID Required",
+    "Seated Meal",
+    "Walk Up"
+   ],
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "17:00",
+     "endTime": "18:30"
+    },
+    {
+     "dayOfWeek": "Tuesday",
+     "startTime": "17:00",
+     "endTime": "18:30"
+    },
+    {
+     "dayOfWeek": "Wednesday",
+     "startTime": "17:00",
+     "endTime": "18:30"
+    },
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "17:00",
+     "endTime": "18:30"
+    },
+    {
+     "dayOfWeek": "Friday",
+     "startTime": "17:00",
+     "endTime": "18:30"
+    }
+   ],
+   "lastUpdated": "2026-12-02T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1014,
+   "locationName": "Davenport Coast Pantry",
+   "address1": "450 Hwy 1",
+   "city": "Davenport",
+   "state": "CA",
+   "zipCode": "95017",
+   "latitude": 37.012,
+   "longitude": -122.192,
+   "phone": "831-555-0170",
+   "services": [
+    "Food Distribution"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "No ID Required",
+    "Walk Up"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "11:00",
+     "endTime": "13:00"
+    }
+   ],
+   "lastUpdated": "2026-11-30T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1015,
+   "locationName": "Ben Lomond Senior Lunch",
+   "address1": "9400 Mill St",
+   "city": "Ben Lomond",
+   "state": "CA",
+   "zipCode": "95005",
+   "latitude": 37.089,
+   "longitude": -122.086,
+   "phone": "831-555-0124",
+   "services": [
+    "Hot/Cold Meal Program"
+   ],
+   "locationType": "Senior",
+   "features": [
+    "Seniors 60+",
+    "Seated Meal",
+    "Call for Appointment"
+   ],
+   "languages": [
+    "English"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Tuesday",
+     "startTime": "12:00",
+     "endTime": "13:00"
+    },
+    {
+     "dayOfWeek": "Thursday",
+     "startTime": "12:00",
+     "endTime": "13:00"
+    }
+   ],
+   "lastUpdated": "2026-12-01T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 1016,
+   "locationName": "Soquel Diaper Bank",
+   "address1": "4800 Soquel Dr",
+   "city": "Soquel",
+   "state": "CA",
+   "zipCode": "95073",
+   "latitude": 36.988,
+   "longitude": -121.957,
+   "phone": "831-555-0109",
+   "services": [
+    "Diapers"
+   ],
+   "locationType": "Pantry",
+   "features": [
+    "Children Under 18",
+    "No ID Required"
+   ],
+   "languages": [
+    "English",
+    "Spanish"
+   ],
+   "schedules": [
+    {
+     "dayOfWeek": "Wednesday",
+     "startTime": "15:00",
+     "endTime": "17:00",
+     "weeksOfMonth": "2nd"
+    }
+   ],
+   "lastUpdated": "2026-12-01T17:00:00Z",
+   "isActive": true
+  },
+  {
+   "locationId": 9001,
+   "locationName": "Test record: no coordinates",
+   "schedules": [
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "9:00",
+     "endTime": "10:00"
+    }
+   ],
+   "services": [
+    "Food Distribution"
+   ]
+  },
+  {
+   "locationId": 9002,
+   "locationName": "Test record: inactive",
+   "latitude": 36.97,
+   "longitude": -122.0,
+   "schedules": [
+    {
+     "dayOfWeek": "Monday",
+     "startTime": "9:00",
+     "endTime": "10:00"
+    }
+   ],
+   "isActive": false
+  },
+  {
+   "locationId": 9003,
+   "locationName": "Test record: unreadable hours",
+   "latitude": 36.97,
+   "longitude": -122.0,
+   "schedules": [
+    {
+     "dayOfWeek": "Funday",
+     "startTime": "late",
+     "endTime": "later"
+    }
+   ]
+  }
+ ]
+}

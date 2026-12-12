@@ -1,0 +1,7 @@
+{
+  "ios": {
+    "NSLocationWhenInUseUsageDescription": "Su ubicación solo se usa en su teléfono para mostrar los sitios de comida más cercanos. Nunca se envía ni se guarda.",
+    "CFBundleDisplayName": "Food Finder"
+  },
+  "android": {}
+}
