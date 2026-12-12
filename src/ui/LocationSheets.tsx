@@ -6,15 +6,16 @@ import { Btn, Chip, useFs } from './kit';
 
 /** First open: ask how to sort by distance. Location is optional; a town works just as well. */
 export function LocationChoice({ visible, onPickTown }: { visible: boolean; onPickTown(): void }) {
-  const { colors: c, t, useDeviceLocation } = useApp(); const fs = useFs();
+  const { colors: c, t, useDeviceLocation, skipLocationChoice } = useApp(); const fs = useFs();
+  const pick = () => { skipLocationChoice(); onPickTown(); };
   return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onPickTown}>
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={pick}>
       <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.35)' }}>
         <View style={{ backgroundColor: c.bg, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 20, paddingBottom: 36, gap: 12 }}>
           <Text accessibilityRole="header" style={{ fontSize: fs(22), fontWeight: '800', color: c.ink }}>{t('loc.title')}</Text>
           <Text style={{ fontSize: fs(16), color: c.ink }}>{t('loc.body')}</Text>
-          <Btn label={t('loc.use')} onPress={async () => { if (!(await useDeviceLocation())) onPickTown(); }} />
-          <Btn kind="sec" label={t('loc.pickTown')} onPress={onPickTown} />
+          <Btn label={t('loc.use')} onPress={async () => { if (!(await useDeviceLocation())) pick(); }} />
+          <Btn kind="sec" label={t('loc.pickTown')} onPress={pick} />
         </View>
       </View>
     </Modal>

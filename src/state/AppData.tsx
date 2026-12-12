@@ -37,6 +37,8 @@ interface Ctx {
   big: boolean; setBig(b: boolean): void;
   origin: Origin; originPoint: { lat: number; lon: number }; originLabel: string;
   needsLocationChoice: boolean; useDeviceLocation(): Promise<boolean>; chooseTown(id: string): void;
+  /** Stop asking on open; distance falls back to Santa Cruz until a town is picked. */
+  skipLocationChoice(): void;
   now: Date; colors: Colors;
 }
 
@@ -127,7 +129,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       origin, originPoint,
       originLabel: origin?.kind === 'device' ? tr('list.nearMe') : `${tr('list.near')} ${(town ?? fallback).name}`,
       needsLocationChoice: prefsLoaded && !prefs.askedLocation && !origin,
-      useDeviceLocation, chooseTown, now,
+      useDeviceLocation, chooseTown, skipLocationChoice: () => savePrefs({ askedLocation: true }), now,
       colors: scheme === 'dark' ? dark : light,
     };
   }, [stored, failed, refreshing, prefs, prefsLoaded, origin, now, scheme, doRefresh, savePrefs, useDeviceLocation, chooseTown]);
