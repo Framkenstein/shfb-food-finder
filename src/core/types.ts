@@ -1,6 +1,6 @@
 /**
  * The app's own data model. Screens only ever see these types.
- * Nothing here is Vivery-specific: the AccessFood feed is translated into
+ * Nothing here is Vivery-specific: Vivery data is translated into
  * this shape by src/accessfood/mapper.ts, so if Vivery's real API differs
  * from our assumptions, only the mapper changes.
  */

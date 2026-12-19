@@ -9,19 +9,18 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Location from 'expo-location';
 import { getLocales } from 'expo-localization';
 import { FeedCache, freshness, type Freshness, type Stored } from '../core/cache';
-import { MockSource, SnapshotSource, AccessFoodSource, ACCESSFOOD_DEFAULTS, type SiteSource } from '../core/sources';
+import { MockSource, SnapshotSource, type SiteSource } from '../core/sources';
 import { TOWNS, coarsen } from '../core/geo';
 import { t as translate, type Key } from '../core/i18n';
 import type { Feed, Lang } from '../core/types';
 import bundledJson from '../core/data/bundled.json';
-import { DATA_SOURCE, SNAPSHOT_URL, ACCESSFOOD_PUBLIC_KEY } from '../config';
+import { DATA_SOURCE, SNAPSHOT_URL } from '../config';
 import { light, dark, type Colors } from '../ui/theme';
 
 const bundled = bundledJson as unknown as Feed;
 
 function makeSource(): SiteSource {
   if (DATA_SOURCE === 'snapshot') return new SnapshotSource(SNAPSHOT_URL);
-  if (DATA_SOURCE === 'accessfood') return new AccessFoodSource({ ...ACCESSFOOD_DEFAULTS, apiKey: ACCESSFOOD_PUBLIC_KEY });
   return new MockSource();
 }
 

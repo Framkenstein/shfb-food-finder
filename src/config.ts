@@ -1,12 +1,11 @@
 /**
- * Where site data comes from. Change DATA_SOURCE when Vivery access is sorted.
- *  - 'mock':      built-in sample data (today)
- *  - 'snapshot':  a published sites.json (recommended; see build pack doc)
- *  - 'accessfood': direct to Vivery, only if they give us a key meant for public apps
+ * Where site data comes from.
+ *  - 'mock':     built-in sample data
+ *  - 'snapshot': the published sites.json built hourly from Vivery (production)
+ * The app never calls Vivery itself, so the Vivery key never ships in the app.
  */
-export const DATA_SOURCE: 'mock' | 'snapshot' | 'accessfood' = 'mock';
+export const DATA_SOURCE: 'mock' | 'snapshot' = 'mock';
 export const SNAPSHOT_URL = 'https://TODO-host/sites.json';
-export const ACCESSFOOD_PUBLIC_KEY = ''; // never commit a private key
 export const HOTLINE = '831-662-0991';
 export const SITE = 'https://www.thefoodbank.org/';
 export const LINKS = {

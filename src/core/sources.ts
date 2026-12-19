@@ -1,20 +1,18 @@
 /**
  * Data sources. The app depends only on the SiteSource interface.
  *
- *  - MockSource:        sample data shaped like AccessFood, for building now.
- *  - AccessFoodSource:  calls Vivery directly. Only safe if Vivery gives us a
- *                       key meant for use inside a public app.
- *  - SnapshotSource:    fetches a pre-built sites.json from static hosting.
- *                       Recommended: a scheduled job holds the Vivery key,
- *                       pulls AccessFood, maps it, and publishes sites.json.
- *                       Phones never see the key and never touch Vivery.
- *
- * Switching source is a one-line change in the app's config.
+ *  - MockSource:     sample data in Vivery's real API shape, for building and tests.
+ *  - SnapshotSource: fetches the pre-built sites.json from static hosting. This is
+ *                    what the app uses in production: a scheduled job holds the
+ *                    Vivery key, pulls the API, maps it and publishes sites.json.
+ *                    Phones never see the key and never touch Vivery.
+ *  - ViverySource:   calls the Vivery API. Used only by that scheduled job
+ *                    (scripts/publish-snapshot.ts), never inside the app.
  */
 import type { Feed } from './types';
-import type { RawLocationsResponse } from './accessfood/raw';
-import { mapResponse } from './accessfood/mapper';
-import sample from './mock/accessfood-sample.json';
+import type { ViveryData, ViveryLocation, ViveryProgram } from './accessfood/raw';
+import { mapVivery } from './accessfood/mapper';
+import sample from './mock/vivery-sample.json';
 
 export interface SiteSource {
   /** Must reject (not return empty) on network or server failure, so the cache keeps the last good copy. */
@@ -26,45 +24,66 @@ export class MockSource implements SiteSource {
   async fetchFeed(): Promise<Feed> {
     if (this.delayMs) await new Promise(r => setTimeout(r, this.delayMs));
     if (this.fail) throw new Error('mock network failure');
-    const { feed } = mapResponse(sample as RawLocationsResponse);
+    const { feed } = mapVivery(sample as unknown as ViveryData);
     return { ...feed, source: 'mock' };
   }
 }
 
-export interface AccessFoodConfig {
-  /** Placeholder until Vivery confirms. Do not ship a guess. */
+export interface ViveryConfig {
   baseUrl: string;
-  /** Path for the region's locations. Placeholder. */
-  locationsPath: string;
   apiKey: string;
-  /** Food bank region in AccessFood. Confirmed from the Food Locator: 75. */
-  regionId: number;
-  /** Food Locator map id, from the widget. */
-  mapId: string;
+  /** If set, only list sites approved on this Vivery network (our food bank). */
+  networkId?: number;
+  /** Records per request ($top). */
+  pageSize: number;
 }
 
-export const ACCESSFOOD_DEFAULTS: Omit<AccessFoodConfig, 'apiKey'> = {
-  baseUrl: 'https://api.accessfood.org',
-  locationsPath: '/TODO-confirm-with-vivery',
-  regionId: 75,
-  mapId: '36a7d74c-68ef-45ea-b4f4-55887d59086f',
+export const VIVERY_DEFAULTS: Omit<ViveryConfig, 'apiKey'> = {
+  baseUrl: 'https://api.vivery.org',
+  networkId: undefined, // set once the live data confirms our NetworkId
+  pageSize: 500,
 };
 
-export class AccessFoodSource implements SiteSource {
-  constructor(private cfg: AccessFoodConfig, private fetchImpl: typeof fetch = fetch) {}
+/** Vivery API client: GET /api/public/token with header api_key, then OData lists with that token. */
+export class ViverySource implements SiteSource {
+  private token: string | null = null;
+  constructor(private cfg: ViveryConfig, private fetchImpl: typeof fetch = fetch) {}
+
+  private async auth(signal?: AbortSignal): Promise<string> {
+    if (this.token) return this.token;
+    const res = await this.fetchImpl(`${this.cfg.baseUrl}/api/public/token`, { signal, headers: { api_key: this.cfg.apiKey } });
+    if (!res.ok) throw new Error(`Vivery token HTTP ${res.status}`);
+    const text = (await res.text()).trim().replace(/^"|"$/g, '');
+    if (!text) throw new Error('Vivery returned an empty token');
+    return (this.token = text);
+  }
+
+  /** All records of one endpoint, paging with $top/$skip. */
+  async list<T>(endpoint: string, signal?: AbortSignal): Promise<T[]> {
+    const token = await this.auth(signal);
+    const out: T[] = [];
+    for (let page = 0; page < 100; page++) {
+      const url = `${this.cfg.baseUrl}/api/public/${endpoint}?$top=${this.cfg.pageSize}&$skip=${page * this.cfg.pageSize}`;
+      const res = await this.fetchImpl(url, { signal, headers: { Accept: 'application/json', Authorization: token } });
+      if (!res.ok) throw new Error(`Vivery ${endpoint} HTTP ${res.status}`);
+      const body = (await res.json()) as { value?: T[] };
+      if (!Array.isArray(body.value)) throw new Error(`Vivery ${endpoint}: no value list`);
+      out.push(...body.value);
+      if (body.value.length < this.cfg.pageSize) return out;
+    }
+    throw new Error(`Vivery ${endpoint}: too many pages`);
+  }
+
+  async fetchRaw(signal?: AbortSignal): Promise<ViveryData> {
+    const locations = await this.list<ViveryLocation>('location', signal);
+    const programs = await this.list<ViveryProgram>('locationservices', signal);
+    return { locations, programs, fetchedAt: new Date().toISOString() };
+  }
+
   async fetchFeed(signal?: AbortSignal): Promise<Feed> {
-    const url = new URL(this.cfg.locationsPath, this.cfg.baseUrl);
-    url.searchParams.set('regionId', String(this.cfg.regionId));
-    const res = await this.fetchImpl(url.toString(), {
-      signal,
-      // Header name is a guess; confirm with Vivery.
-      headers: { Accept: 'application/json', 'x-api-key': this.cfg.apiKey },
-    });
-    if (!res.ok) throw new Error(`AccessFood HTTP ${res.status}`);
-    const raw = (await res.json()) as RawLocationsResponse;
-    const { feed, skipped } = mapResponse(raw);
-    if (skipped.length) console.warn(`AccessFood: skipped ${skipped.length} records`, skipped);
-    if (!feed.sites.length) throw new Error('AccessFood returned no usable sites'); // keep last good copy
+    const { feed, skipped } = mapVivery(await this.fetchRaw(signal), { networkId: this.cfg.networkId });
+    if (skipped.length) console.warn(`Vivery: skipped ${skipped.length} locations`);
+    if (!feed.sites.length) throw new Error('Vivery returned no usable sites'); // keep last good copy
     return feed;
   }
 }

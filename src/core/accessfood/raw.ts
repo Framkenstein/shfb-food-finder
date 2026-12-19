@@ -1,66 +1,108 @@
 /**
- * ASSUMED shape of an AccessFood (Vivery) location record.
+ * Vivery API record shapes, from Vivery's docs (https://food-access.readme.io/,
+ * endpoints /api/public/location and /api/public/locationservices).
  *
- * Vivery does not publish API docs, so this is our best guess, written so
- * we can build and test everything else now. When Vivery shares the real
- * schema, update this file and mapper.ts; nothing else should change.
- * Every field is optional on purpose: the mapper must survive missing data.
- *
- * Questions we need Vivery to answer about these fields are in
- * docs/vivery-questions.md.
+ * Every field is optional here on purpose: the mapper must survive missing or
+ * renamed data. Only the fields the app uses are listed; the API returns more.
+ * Docs quirks worth knowing:
+ *  - List responses are OData: `{ "@odata.context": "...", "value": [...] }`.
+ *  - Empty optional strings come back as "" rather than null.
+ *  - Location times look like "9:30 AM"; program times like "9:30AM".
+ *  - Networks[].ApprovedInd is the string "True"/"False", not a boolean.
+ *  - FrequencyType "Every Other Week" carries no anchor week, so Vivery itself
+ *    can't say which weeks those are.
  */
 
-export interface RawSchedule {
-  /** e.g. "Monday" or 1. We accept both. */
-  dayOfWeek?: string | number;
-  /** e.g. "09:00", "9:00 AM", "0900". We accept all three. */
-  startTime?: string;
-  endTime?: string;
-  /** e.g. "Every week", "1st", "2nd & 4th", "Last". Or a numeric array. */
-  weeksOfMonth?: string | number[];
-  effectiveStartDate?: string;
-  effectiveEndDate?: string;
+export interface ViverySchedule {
+  /** "Friday" */
+  Day?: string;
+  /** "9:30 AM" (location) or "9:30AM" (program), Pacific for our sites. */
+  OpenTime?: string;
+  CloseTime?: string;
+  /** "1".."5" or "" */
+  Frequency?: string | number;
+  /** "Every Week" | "Every Other Week" | "Week of Month" | "Day of Month" (more may be added) */
+  FrequencyType?: string;
+  Notes?: string;
 }
 
-export interface RawException {
-  date?: string;
-  isClosed?: boolean;
-  startTime?: string;
-  endTime?: string;
-  note?: string;
-  noteEs?: string;
+export interface ViverySpecialHours {
+  /** "2026-12-25" */
+  SpecialDate?: string;
+  /** "Closed" | "Open" */
+  ClosedInd?: string;
+  OpenTime?: string;
+  CloseTime?: string;
+  Notes?: string;
 }
 
-export interface RawLocation {
-  locationId?: number | string;
-  locationName?: string;
-  address1?: string;
-  address2?: string;
-  city?: string;
-  state?: string;
-  zipCode?: string;
-  latitude?: number | string;
-  longitude?: number | string;
-  phone?: string;
-  website?: string;
-  /** Labels as the Food Locator shows them, e.g. "Food Distribution", "Hot/Cold Meal Program", "Diapers". */
-  services?: string[];
-  /** Program or site category, e.g. "Pantry", "Mobile Produce", "Senior", "Kids", "Meal Site". */
-  locationType?: string;
-  /** Requirement / feature tags, e.g. "No ID Required", "Drive Through". */
-  features?: string[];
-  languages?: string[];
-  schedules?: RawSchedule[];
-  exceptions?: RawException[];
-  notes?: string;
-  notesEs?: string;
-  lastUpdated?: string;
-  /** Some listings may be hidden or inactive. */
-  isActive?: boolean;
+export interface ViveryNetwork {
+  NetworkId?: number | string;
+  NetworkName?: string;
+  ExternalID?: string;
+  /** "True" | "False" (a string) */
+  ApprovedInd?: string | boolean;
 }
 
-export interface RawLocationsResponse {
-  regionId?: number;
-  generatedAt?: string;
-  locations?: RawLocation[];
+/** Summary of a program as nested inside a location record. */
+export interface ViveryLocationService {
+  LocationServiceId?: number;
+  LocationServiceName?: string;
+  CategoryName?: string;
+  FoodCategoryName?: string;
+}
+
+export interface ViveryLocation {
+  LocationId?: number | string;
+  LocationName?: string;
+  /** Location announcement, shown to clients. */
+  Notes?: string;
+  Address1?: string;
+  Address2?: string;
+  City?: string;
+  State?: string;
+  ZipCode?: string;
+  Phone?: string;
+  Website?: string;
+  LocationFeatures?: string[];
+  ActiveInd?: boolean;
+  Latitude?: number | string;
+  Longitude?: number | string;
+  /** Last update of the location or any of its programs, "YYYY-MM-DD". */
+  FreshnessDate?: string;
+  LastUpdated?: string;
+  LocationSchedules?: ViverySchedule[];
+  LocationSpecialHours?: ViverySpecialHours[];
+  LocationServices?: ViveryLocationService[];
+  Networks?: ViveryNetwork[];
+}
+
+/** A program ("location service"), from /api/public/locationservices. */
+export interface ViveryProgram {
+  LocationServiceId?: number;
+  LocationServiceName?: string;
+  LocationId?: number | string;
+  /** Program announcement, shown to clients. */
+  Notes?: string;
+  ActiveInd?: boolean;
+  CategoryName?: string;
+  FoodCategoryName?: string;
+  LocationServiceSchedules?: ViverySchedule[];
+  LocationServiceSpecialHours?: ViverySpecialHours[];
+  Networks?: ViveryNetwork[];
+  /**
+   * The docs don't list field names for program features, items offered,
+   * dietary options or languages. The mapper reads any string array whose
+   * key mentions feature, item, offer, dietary or language, so it picks them
+   * up whatever they're called.
+   */
+  [key: string]: unknown;
+}
+
+/** What the mapper takes: both endpoints' `value` lists. */
+export interface ViveryData {
+  locations?: ViveryLocation[];
+  programs?: ViveryProgram[];
+  /** When the data was fetched. ISO. */
+  fetchedAt?: string;
 }

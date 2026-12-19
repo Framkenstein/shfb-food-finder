@@ -1,16 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { mapResponse, parseTime, parseWeeks, parseDay } from '../src/core/accessfood/mapper';
+import { mapVivery, parseTime, parseFrequency, parseDay } from '../src/core/accessfood/mapper';
 import { siteStatus, localParts } from '../src/core/schedule';
-import { MockSource, SnapshotSource, AccessFoodSource, ACCESSFOOD_DEFAULTS } from '../src/core/sources';
+import { MockSource, SnapshotSource, ViverySource, VIVERY_DEFAULTS } from '../src/core/sources';
 import { FeedCache, MemoryKV, freshness, HOUR } from '../src/core/cache';
 import { t, time, statusText, sessionLines, checkPacks } from '../src/core/i18n';
 import { miles } from '../src/core/geo';
-import sample from '../src/core/mock/accessfood-sample.json';
+import sample from '../src/core/mock/vivery-sample.json';
 import type { Feed, Site } from '../src/core/types';
 
 // Pacific wall-clock → Date. December is PST (UTC-8).
 const pst = (ymd: string, hhmm: string) => new Date(`${ymd}T${hhmm}:00-08:00`);
-const { feed, skipped } = mapResponse(sample as any);
+const { feed, skipped } = mapVivery(sample as any);
 const byName = (n: string) => feed.sites.find(s => s.name.startsWith(n)) as Site;
 
 describe('mapper', () => {
@@ -24,10 +24,12 @@ describe('mapper', () => {
     expect(parseDay('Thu')).toBe(4);
     expect(parseDay(0)).toBe(0);
     expect(parseDay('Funday')).toBeNull();
-    expect(parseWeeks('Every week')).toBeUndefined();
-    expect(parseWeeks('2nd & 4th')).toEqual([2, 4]);
-    expect(parseWeeks('Last')).toEqual([-1]);
-    expect(parseWeeks('sometimes')).toBeNull();
+    expect(parseTime('9:30AM')).toBe('09:30'); // Vivery program format
+    expect(parseTime('12:00PM')).toBe('12:00');
+    expect(parseFrequency('Every Week', '')).toBeUndefined();
+    expect(parseFrequency('Week of Month', '2')).toEqual([2]);
+    expect(parseFrequency('Every Other Week', '')).toBe('every other week');
+    expect(parseFrequency('Day of Month', '15')).toBe('day of month');
   });
   it('maps good records and skips bad ones without throwing', () => {
     expect(feed.sites).toHaveLength(16);
@@ -37,7 +39,13 @@ describe('mapper', () => {
     const w = byName('Watsonville Community');
     expect(w.sessions).toEqual([{ days: [1, 3, 5], start: '09:00', end: '13:00' }]);
     expect(w.services).toEqual(['food_distribution', 'diapers']);
-    expect(w.requirements).toEqual(expect.arrayContaining(['no_id', 'bring_bags', 'walk_up', 'spanish_spoken', 'diapers_available']));
+    expect(w.requirements).toEqual(expect.arrayContaining(['walk_up', 'spanish_spoken', 'diapers_available']));
+    expect(byName('Pajaro').requirements).toContain('drive_through');
+    expect(byName('Pajaro').type).toBe('mobile');
+    expect(byName('Pajaro').sessions).toEqual([{ days: [4], start: '10:00', end: '12:00', weeksOfMonth: [2, 4] }]);
+    expect(byName('Davenport').sessions).toEqual([{ days: [4], start: '11:00', end: '13:00' }]); // location hours fallback
+    expect(byName('Soquel Diaper').services).toEqual(['diapers']);
+    expect(byName('Corralitos').note).toEqual({ en: 'Runs during the school year.' });
     expect(byName('Ben Lomond').requirements).toContain('appointment_needed');
     expect(byName('Ben Lomond').type).toBe('senior');
   });
@@ -58,9 +66,9 @@ describe('schedule (Pacific time)', () => {
     expect(siteStatus(p, pst('2026-12-24', '10:30')).state).toBe('open');   // 4th Thu
     expect(siteStatus(p, pst('2026-12-17', '10:30'))).toMatchObject({ daysAhead: 7, ymd: '2026-12-24' });
   });
-  it('last Saturday of the month', () => {
+  it('4th Saturday of the month', () => {
     const sv = byName('Scotts Valley');
-    expect(siteStatus(sv, pst('2026-12-26', '10:30')).state).toBe('open');  // last Sat of Dec
+    expect(siteStatus(sv, pst('2026-12-26', '10:30')).state).toBe('open');  // 4th Sat of Dec
     expect(siteStatus(sv, pst('2026-12-19', '10:30')).state).toBe('closed');
   });
   it('holiday closure and changed hours', () => {
@@ -71,7 +79,7 @@ describe('schedule (Pacific time)', () => {
     expect(siteStatus(d, pst('2026-12-24', '11:15'))).toMatchObject({ state: 'open', closesAt: 720 });
   });
   it('date-limited hours stop after validTo', () => {
-    const k = byName('Corralitos');
+    const k: Site = { ...byName('Corralitos'), sessions: [{ days: [4], start: '14:30', end: '16:00', validTo: '2027-06-10' }] };
     expect(siteStatus(k, pst('2027-06-10', '14:00')).state).toBe('open');
     expect(siteStatus(k, pst('2027-06-17', '15:00')).state).not.toBe('open');
   });
@@ -98,7 +106,7 @@ describe('strings', () => {
     expect(sessionLines('en', byName('Pajaro'))).toEqual(['2nd & 4th Thursday of the month, 10:00 AM – noon']);
     expect(sessionLines('es', byName('Pajaro'))).toEqual(['2.º y 4.º jueves del mes, 10:00 a. m. – mediodía']);
     expect(sessionLines('es', byName('Freedom'))[0]).toBe('Todos los martes, 2:00 p. m. – 5:00 p. m.');
-    expect(sessionLines('en', byName('Scotts'))[1]).toBe('last Saturday of the month, 10:00 AM – noon');
+    expect(sessionLines('en', byName('Scotts'))[1]).toBe('4th Saturday of the month, 10:00 AM – noon');
   });
   it('fills placeholders', () => {
     expect(t('en', 'call.confirm', { n: '831-662-0991' })).toBe('Call 831-662-0991?');
@@ -157,12 +165,52 @@ describe('sources', () => {
     await expect(new SnapshotSource('https://example.org/sites.json', f).fetchFeed()).rejects.toThrow();
     expect(seen?.credentials).toBe('omit');
   });
-  it('AccessFood source maps the response and rejects HTTP errors', async () => {
-    const ok = (async () => new Response(JSON.stringify(sample))) as any;
-    const src = new AccessFoodSource({ ...ACCESSFOOD_DEFAULTS, apiKey: 'test' }, ok);
+  it('Vivery source gets a token, pages through both endpoints and maps them', async () => {
+    const calls: Array<{ url: string; headers: Record<string, string> }> = [];
+    const data = sample as any;
+    const f = (async (url: string, init: RequestInit) => {
+      calls.push({ url, headers: init.headers as Record<string, string> });
+      if (url.endsWith('/token')) return new Response('"jwt-123"');
+      const u = new URL(url);
+      const list = u.pathname.endsWith('/location') ? data.locations : data.programs;
+      const top = Number(u.searchParams.get('$top')), skip = Number(u.searchParams.get('$skip'));
+      return new Response(JSON.stringify({ value: list.slice(skip, skip + top) }));
+    }) as any;
+    const src = new ViverySource({ ...VIVERY_DEFAULTS, apiKey: 'k', pageSize: 5 }, f);
     expect((await src.fetchFeed()).sites).toHaveLength(16);
+    expect(calls[0]).toMatchObject({ url: 'https://api.vivery.org/api/public/token', headers: { api_key: 'k' } });
+    expect(calls[1].headers.Authorization).toBe('jwt-123');
+    expect(calls.filter(c => c.url.includes('/location?')).length).toBe(4); // 19 locations, 5 per page
+  });
+  it('Vivery source rejects HTTP errors so the last good copy stays', async () => {
     const bad = (async () => new Response('nope', { status: 503 })) as any;
-    await expect(new AccessFoodSource({ ...ACCESSFOOD_DEFAULTS, apiKey: 'x' }, bad).fetchFeed()).rejects.toThrow('503');
+    await expect(new ViverySource({ ...VIVERY_DEFAULTS, apiKey: 'x' }, bad).fetchFeed()).rejects.toThrow('503');
+  });
+});
+
+describe('Vivery edge cases', () => {
+  const loc = (over: object = {}) => ({ LocationId: 1, LocationName: 'A', ActiveInd: true, Latitude: 36.9, Longitude: -122,
+    Networks: [{ NetworkId: 75, ApprovedInd: 'True' }], ...over });
+  const prog = (over: object = {}) => ({ LocationServiceId: 9, LocationId: 1, ActiveInd: true, CategoryName: 'Food Program',
+    FoodCategoryName: 'Food Distribution', LocationServiceSchedules: [{ Day: 'Monday', OpenTime: '9:00AM', CloseTime: '11:00AM', FrequencyType: 'Every Week', Frequency: '' }], ...over });
+  it('hides unapproved sites and checks our network', () => {
+    expect(mapVivery({ locations: [loc({ Networks: [{ NetworkId: 75, ApprovedInd: 'False' }] })], programs: [prog()] }).skipped[0].reason).toBe('not approved for this map');
+    expect(mapVivery({ locations: [loc()], programs: [prog()] }, { networkId: 12 }).feed.sites).toHaveLength(0);
+    expect(mapVivery({ locations: [loc()], programs: [prog()] }, { networkId: 75 }).feed.sites).toHaveLength(1);
+  });
+  it('counts hours it cannot show, and skips non-food programs', () => {
+    const r = mapVivery({ locations: [loc()], programs: [prog({ LocationServiceSchedules: [{ Day: 'Tuesday', OpenTime: '9:00AM', CloseTime: '10:00AM', FrequencyType: 'Every Other Week', Frequency: '' }] })] });
+    expect(r.droppedHours).toEqual({ 'every other week': 1 });
+    expect(r.skipped[0].reason).toBe('no usable hours');
+    const legal = mapVivery({ locations: [loc()], programs: [prog({ CategoryName: 'Legal Assistance', FoodCategoryName: '' })] });
+    expect(legal.skipped[0].reason).toBe('no food programs');
+  });
+  it('a program closure only closes a multi-program site when all programs close', () => {
+    const closed = [{ SpecialDate: '2026-12-25', ClosedInd: 'Closed', OpenTime: '', CloseTime: '', Notes: '' }];
+    const one = mapVivery({ locations: [loc()], programs: [prog({ LocationServiceSpecialHours: closed }), prog({ LocationServiceId: 10 })] });
+    expect(one.feed.sites[0].exceptions).toEqual([]);
+    const both = mapVivery({ locations: [loc()], programs: [prog({ LocationServiceSpecialHours: closed }), prog({ LocationServiceId: 10, LocationServiceSpecialHours: closed })] });
+    expect(both.feed.sites[0].exceptions).toEqual([{ date: '2026-12-25', closed: true }]);
   });
 });
 
