@@ -59,6 +59,20 @@ function summary(raw: ViveryData) {
     servicesMapped: tally(feed.sites.flatMap(s => s.services)),
     typesMapped: tally(feed.sites.map(s => s.type)),
     requirementsMapped: tally(feed.sites.flatMap(s => s.requirements)),
+    timeZones: tally(L.map(l => (l as Record<string, unknown>).TimeZone)),
+    scheduleExamples: Object.fromEntries(Object.entries(Object.groupBy(schedules, s => `${s.FrequencyType}`)).map(([k, rows]) =>
+      [k, (rows ?? []).slice(0, 6).map(s => [s.Day, s.Frequency, s.OpenTime, s.CloseTime, s.Notes].join(' | '))])),
+    noHoursWhy: tally(skipped.filter(s => s.reason === 'no usable hours').map(s => {
+      const l = L.find(x => String(x.LocationId) === s.id);
+      const rows = [...(l?.LocationSchedules ?? []), ...P.filter(p => String(p.LocationId) === s.id).flatMap(p => p.LocationServiceSchedules ?? [])];
+      return [...new Set(rows.map(r => r.FrequencyType))].sort().join('+') || 'no rows';
+    })),
+    specialHours: [...L.flatMap(l => l.LocationSpecialHours ?? []), ...P.flatMap(p => p.LocationServiceSpecialHours ?? [])]
+      .slice(0, 8).map(s => [s.SpecialDate, s.ClosedInd, s.OpenTime, s.CloseTime, s.Notes].join(' | ')),
+    programArrays: Object.fromEntries(['LocationServiceFoodProgramFeatures', 'LocationServiceItemsOffered', 'LocationServiceLanguagesSpoken',
+      'LocationServiceDietaryOptionsAvailable', 'ProgramQualifications', 'ProgramAudience', 'ProgramTags'].map(k =>
+      [k, tally(P.flatMap(p => { const v = p[k]; return Array.isArray(v) ? v.map(x => typeof x === 'string' ? x : JSON.stringify(x)) : [JSON.stringify(v)]; }))])),
+    locationTags: tally(L.flatMap(l => { const v = (l as Record<string, unknown>).LocationTags; return Array.isArray(v) ? v.map(x => JSON.stringify(x)) : [JSON.stringify(v)]; })),
     locationKeys: keys(L),
     programKeys: keys(P),
   };
