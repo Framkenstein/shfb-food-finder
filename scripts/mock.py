@@ -2,6 +2,7 @@
 # shape (/api/public/location + /api/public/locationservices). Not real sites,
 # hours or phone numbers. Usage: python3 -I scripts/mock.py src/core/mock/vivery-sample.json
 import json, sys
+ORD = {1: "1st", 2: "2nd", 3: "3rd", 4: "4th", 5: "5th"}
 D = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 NET = [{"NetworkId": 75, "NetworkName": "Second Harvest Food Bank Santa Cruz County", "ExternalID": "", "ApprovedInd": "True"}]
 
@@ -16,7 +17,7 @@ def sch(days, a, b, weeks=None, space=False):
     for d in days:
         for w in (weeks or [None]):
             out.append({"Day": D[d], "OpenTime": t12(a, space), "CloseTime": t12(b, space),
-                        "Frequency": str(w) if w else "", "FrequencyType": "Week of Month" if w else "Every Week", "Notes": ""})
+                        "Frequency": ORD[w] if w else "", "FrequencyType": "Day of Month" if w else "Every Week", "Notes": ""})
     return out
 
 def special(date, closed, note, a=None, b=None):
@@ -40,13 +41,15 @@ def site(i, name, a1, city, zipc, lat, lon, ph, programs, features=None, upd="20
         PROG.append({"LocationServiceId": pid[0], "LocationServiceName": p["name"], "LocationId": lid, "Notes": p.get("notes", ""),
                      "ActiveInd": True, "CategoryName": p.get("cat", "Food Program"), "FoodCategoryName": p.get("food", ""),
                      "LocationServiceSchedules": p.get("hours", []), "LocationServiceSpecialHours": p.get("special", []),
-                     "ProgramFeatures": p.get("features", []), "ItemsOffered": p.get("items", []),
-                     "LanguagesSpoken": p.get("lang", ["English"]), "Networks": NET})
+                     "LocationServiceFoodProgramFeatures": p.get("features", []), "LocationServiceItemsOffered": p.get("items", []),
+                     "LocationServiceLanguagesSpoken": p.get("lang", ["English"]), "ProgramQualifications": p.get("quals", ""),
+                     "ProgramAudience": {"Audience": "Only these groups" if p.get("only") else "", "AudienceGroups": p.get("only", []),
+                                         "AudienceSpecialNote": p.get("who", "")}, "Networks": NET})
 
 FD, ML = "Food Distribution", "Hot/Cold Meal Program"
 ES = ["English", "Spanish"]
 site(1, "Watsonville Community Pantry", "215 Main St", "Watsonville", "95076", 36.912, -121.756, "831-555-0142",
-     [dict(name="Pantry", food=FD, hours=sch([1, 3, 5], "9:00", "13:00"), features=["Accepts Walk-Ins", "Grocery / Client Choice"],
+     [dict(name="Pantry", food=FD, hours=sch([1, 3, 5], "9:00", "13:00"), quals="<p>No ID required. All are welcome.</p>", features=["Accepts Walk-Ins", "Grocery / Client Choice"],
            items=["Fruits & Vegetables", "Diapers"], lang=ES,
            special=[special("2026-12-25", True, "Closed for Christmas"), special("2027-01-01", True, "Closed for New Year's Day")])])
 site(2, "Pajaro Valley Produce Drop", "2601 E Lake Ave (Fairgrounds lot)", "Watsonville", "95076", 36.925, -121.743, "831-555-0188",
@@ -75,7 +78,7 @@ site(11, "Boulder Creek Produce Drop", "13200 Central Ave", "Boulder Creek", "95
      [dict(name="Mobile Produce", food="Pop-Up/Mobile Resource", hours=sch([5], "11:00", "13:00", weeks=[1, 3]),
            features=["Curbside Pickup / Drive Through"])], upd="2026-11-27")
 site(12, "Corralitos Kids Pantry", "1 Green Valley Rd (Green Valley School)", "Watsonville", "95076", 36.989, -121.806, "831-555-0111",
-     [dict(name="Kids Pantry", food=FD, hours=sch([4], "14:30", "16:00"), items=["Diapers"], lang=ES,
+     [dict(name="Kids Pantry", food=FD, hours=sch([4], "14:30", "16:00"), items=["Diapers"], lang=ES, only=["Children / Youth"],
            notes="Runs during the school year.")], upd="2026-12-02")
 site(13, "Watsonville Evening Meal", "34 Rodriguez St", "Watsonville", "95076", 36.909, -121.759, "831-555-0158",
      [dict(name="Evening Meal", food=ML, hours=sch([1, 2, 3, 4, 5], "17:00", "18:30"), features=["Accepts Walk-Ins"],
@@ -84,11 +87,17 @@ site(13, "Watsonville Evening Meal", "34 Rodriguez St", "Watsonville", "95076", 
 site(14, "Davenport Coast Pantry", "450 Hwy 1", "Davenport", "95017", 37.012, -122.192, "831-555-0170",
      [dict(name="Pantry", food=FD, features=["Accepts Walk-Ins"])], upd="2026-11-30", loc_sched=sch([4], "11:00", "13:00", space=True))
 site(15, "Ben Lomond Senior Lunch", "9400 Mill St", "Ben Lomond", "95005", 37.089, -122.086, "831-555-0124",
-     [dict(name="Senior Lunch", food=ML, hours=sch([2, 4], "12:00", "13:00"), features=["Reservations"], items=["Sit Down Meals"])],
+     [dict(name="Senior Lunch", food=ML, hours=sch([2, 4], "12:00", "13:00"), features=["Reservations"], items=["Sit Down Meals"],
+           only=["Older Adults / Seniors"], who="Santa Cruz County residents 60+")],
      upd="2026-12-01")
 site(16, "Soquel Diaper Bank", "4800 Soquel Dr", "Soquel", "95073", 36.988, -121.957, "831-555-0109",
      [dict(name="Diaper Distribution", cat="Distribution of Non-Food Items", hours=sch([3], "15:00", "17:00", weeks=[2]),
            items=["Diapers"], lang=ES)], upd="2026-12-01")
+site(17, "La Selva Beach Pantry", "314 Estrella Ave", "La Selva Beach", "95076", 36.936, -121.864, "831-555-0182",
+     [dict(name="Pantry", food=FD, hours=[{"Day": "", "OpenTime": "", "CloseTime": "", "Frequency": "", "FrequencyType": "Contact For Hours",
+                                            "Notes": "Call for Hours"}])])
+site(18, "Bonny Doon Pantry", "100 Pine Flat Rd", "Bonny Doon", "95060", 37.04, -122.15, "831-555-0185",
+     [dict(name="Pantry", food=FD, hours=[{"Day": "Tuesday", "OpenTime": "10:00AM", "CloseTime": "12:00PM", "Frequency": "", "FrequencyType": "Every Other Week", "Notes": ""}])])
 
 # Deliberately bad records the mapper must skip.
 def bad(lid, name, **kw):
@@ -97,7 +106,7 @@ def bad(lid, name, **kw):
     r.update(kw); LOC.append(r)
 bad(9001, "Test record: no coordinates", Latitude=None, Longitude=None)
 bad(9002, "Test record: inactive", ActiveInd=False)
-bad(9003, "Test record: unreadable hours", LocationSchedules=[{"Day": "Funday", "OpenTime": "late", "CloseTime": "later", "FrequencyType": "Every Week"}])
+bad(9003, "Test record: unapproved", Networks=[dict(NET[0], ApprovedInd="False")])
 
 json.dump({"_comment": "SAMPLE DATA in Vivery's API shape. Not real sites, hours or phone numbers.",
            "fetchedAt": "2026-12-12T08:00:00Z", "locations": LOC, "programs": PROG}, open(sys.argv[1], "w"), indent=1)

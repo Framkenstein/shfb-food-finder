@@ -604,6 +604,80 @@
    ]
   },
   {
+   "LocationId": 1017,
+   "LocationName": "La Selva Beach Pantry",
+   "Notes": "",
+   "Address1": "314 Estrella Ave",
+   "Address2": "",
+   "City": "La Selva Beach",
+   "State": "CA",
+   "ZipCode": "95076",
+   "Country": "US",
+   "Phone": "831-555-0182",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.936,
+   "Longitude": -121.864,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1018,
+   "LocationName": "Bonny Doon Pantry",
+   "Notes": "",
+   "Address1": "100 Pine Flat Rd",
+   "Address2": "",
+   "City": "Bonny Doon",
+   "State": "CA",
+   "ZipCode": "95060",
+   "Country": "US",
+   "Phone": "831-555-0185",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.04,
+   "Longitude": -122.15,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
    "LocationId": 9001,
    "LocationName": "Test record: no coordinates",
    "ActiveInd": true,
@@ -655,16 +729,18 @@
   },
   {
    "LocationId": 9003,
-   "LocationName": "Test record: unreadable hours",
+   "LocationName": "Test record: unapproved",
    "ActiveInd": true,
    "Latitude": 36.97,
    "Longitude": -122.0,
    "LocationSchedules": [
     {
-     "Day": "Funday",
-     "OpenTime": "late",
-     "CloseTime": "later",
-     "FrequencyType": "Every Week"
+     "Day": "Monday",
+     "OpenTime": "9:00 AM",
+     "CloseTime": "10:00 AM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
     }
    ],
    "Networks": [
@@ -672,7 +748,7 @@
      "NetworkId": 75,
      "NetworkName": "Second Harvest Food Bank Santa Cruz County",
      "ExternalID": "",
-     "ApprovedInd": "True"
+     "ApprovedInd": "False"
     }
    ]
   }
@@ -728,18 +804,24 @@
      "Notes": "Closed for New Year's Day"
     }
    ],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins",
     "Grocery / Client Choice"
    ],
-   "ItemsOffered": [
+   "LocationServiceItemsOffered": [
     "Fruits & Vegetables",
     "Diapers"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English",
     "Spanish"
    ],
+   "ProgramQualifications": "<p>No ID required. All are welcome.</p>",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -762,28 +844,34 @@
      "Day": "Thursday",
      "OpenTime": "10:00AM",
      "CloseTime": "12:00PM",
-     "Frequency": "2",
-     "FrequencyType": "Week of Month",
+     "Frequency": "2nd",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     },
     {
      "Day": "Thursday",
      "OpenTime": "10:00AM",
      "CloseTime": "12:00PM",
-     "Frequency": "4",
-     "FrequencyType": "Week of Month",
+     "Frequency": "4th",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Curbside Pickup / Drive Through"
    ],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English",
     "Spanish"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -820,12 +908,18 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English",
     "Spanish"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -856,21 +950,27 @@
      "Day": "Saturday",
      "OpenTime": "9:00AM",
      "CloseTime": "11:00AM",
-     "Frequency": "1",
-     "FrequencyType": "Week of Month",
+     "Frequency": "1st",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins"
    ],
-   "ItemsOffered": [
+   "LocationServiceItemsOffered": [
     "Diapers"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -955,15 +1055,21 @@
      "Notes": "Early close for Christmas Eve"
     }
    ],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins"
    ],
-   "ItemsOffered": [
+   "LocationServiceItemsOffered": [
     "Sit Down Meals"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1000,13 +1106,19 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins"
    ],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1043,11 +1155,17 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1084,13 +1202,19 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins"
    ],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1121,17 +1245,23 @@
      "Day": "Saturday",
      "OpenTime": "10:00AM",
      "CloseTime": "12:00PM",
-     "Frequency": "4",
-     "FrequencyType": "Week of Month",
+     "Frequency": "4th",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1160,11 +1290,17 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1187,27 +1323,33 @@
      "Day": "Friday",
      "OpenTime": "11:00AM",
      "CloseTime": "1:00PM",
-     "Frequency": "1",
-     "FrequencyType": "Week of Month",
+     "Frequency": "1st",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     },
     {
      "Day": "Friday",
      "OpenTime": "11:00AM",
      "CloseTime": "1:00PM",
-     "Frequency": "3",
-     "FrequencyType": "Week of Month",
+     "Frequency": "3rd",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Curbside Pickup / Drive Through"
    ],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1236,14 +1378,22 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [],
-   "ItemsOffered": [
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [
     "Diapers"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English",
     "Spanish"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "Only these groups",
+    "AudienceGroups": [
+     "Children / Youth"
+    ],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1304,16 +1454,22 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins"
    ],
-   "ItemsOffered": [
+   "LocationServiceItemsOffered": [
     "Sit Down Meals"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English",
     "Spanish"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1333,13 +1489,19 @@
    "FoodCategoryName": "Food Distribution",
    "LocationServiceSchedules": [],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Accepts Walk-Ins"
    ],
-   "ItemsOffered": [],
-   "LanguagesSpoken": [
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1376,15 +1538,23 @@
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [
+   "LocationServiceFoodProgramFeatures": [
     "Reservations"
    ],
-   "ItemsOffered": [
+   "LocationServiceItemsOffered": [
     "Sit Down Meals"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "Only these groups",
+    "AudienceGroups": [
+     "Older Adults / Seniors"
+    ],
+    "AudienceSpecialNote": "Santa Cruz County residents 60+"
+   },
    "Networks": [
     {
      "NetworkId": 75,
@@ -1407,20 +1577,104 @@
      "Day": "Wednesday",
      "OpenTime": "3:00PM",
      "CloseTime": "5:00PM",
-     "Frequency": "2",
-     "FrequencyType": "Week of Month",
+     "Frequency": "2nd",
+     "FrequencyType": "Day of Month",
      "Notes": ""
     }
    ],
    "LocationServiceSpecialHours": [],
-   "ProgramFeatures": [],
-   "ItemsOffered": [
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [
     "Diapers"
    ],
-   "LanguagesSpoken": [
+   "LocationServiceLanguagesSpoken": [
     "English",
     "Spanish"
    ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5017,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1017,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "",
+     "OpenTime": "",
+     "CloseTime": "",
+     "Frequency": "",
+     "FrequencyType": "Contact For Hours",
+     "Notes": "Call for Hours"
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5018,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1018,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Tuesday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Other Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
    "Networks": [
     {
      "NetworkId": 75,

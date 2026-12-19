@@ -49,6 +49,7 @@ export function statusText(lang: Lang, s: Status): string {
 /** "Every Thursday" / "2nd & 4th Thursday of the month" / "Todos los jueves" / "2.º y 4.º jueves del mes". */
 export function sessionDaysText(lang: Lang, s: Session, day: number): string {
   const P = PACKS[lang];
+  if (s.everyOtherWeek) return t(lang, 'hours.everyOther', { day: P.days[day] });
   if (!s.weeksOfMonth) return t(lang, 'hours.every', { day: P.days[day], dayPlural: P.daysPlural[day] });
   const ords = s.weeksOfMonth.map(w => (w === -1 ? t(lang, 'hours.last') : (P.ordinals as Record<string, string>)[String(w)] ?? String(w)));
   const weeks = ords.length > 1 ? `${ords.slice(0, -1).join(', ')} ${t(lang, 'hours.and')} ${ords[ords.length - 1]}` : ords[0];
@@ -61,8 +62,10 @@ export function sessionLines(lang: Lang, site: Site): string[] {
     let line = `${sessionDaysText(lang, s, d)}, ${t(lang, 'hours.range', { start: time(lang, toMin(s.start)), end: time(lang, toMin(s.end)) })}`;
     if (s.validTo) line += ` (${t(lang, 'hours.until', { date: shortDate(lang, s.validTo) })})`;
     if (s.validFrom) line += ` (${t(lang, 'hours.from', { date: shortDate(lang, s.validFrom) })})`;
+    if (s.everyOtherWeek) line += ` (${t(lang, 'hours.confirmWeek')})`;
     lines.push(line);
   }
+  if (!lines.length) lines.push(t(lang, 'hours.call'));
   return lines;
 }
 const toMin = (x: string) => +x.slice(0, 2) * 60 + +x.slice(3, 5);

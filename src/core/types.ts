@@ -33,6 +33,8 @@ export interface Session {
   weeksOfMonth?: number[];
   validFrom?: string; // "YYYY-MM-DD"
   validTo?: string;   // "YYYY-MM-DD"
+  /** Every other week. Vivery doesn't record which weeks, so these never count as "open now". */
+  everyOtherWeek?: boolean;
 }
 
 /** A one-off change: closed for a holiday, or an extra/moved date. */
@@ -54,7 +56,10 @@ export interface Site {
   lon: number;
   phone?: string;
   website?: string;
+  /** May be empty: then the site shows "call for hours". */
   sessions: Session[];
+  /** The food bank's own words about hours that aren't on a fixed schedule, e.g. "Call for hours". */
+  hoursNote?: { en?: string; es?: string };
   exceptions: DateException[];
   requirements: Requirement[];
   /** Free-text note from the food bank, if any, per language. Shown as-is. */

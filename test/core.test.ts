@@ -27,13 +27,14 @@ describe('mapper', () => {
     expect(parseTime('9:30AM')).toBe('09:30'); // Vivery program format
     expect(parseTime('12:00PM')).toBe('12:00');
     expect(parseFrequency('Every Week', '')).toBeUndefined();
-    expect(parseFrequency('Week of Month', '2')).toEqual([2]);
+    expect(parseFrequency('Week Of Month', '2nd')).toEqual([2]);
+    expect(parseFrequency('Day of Month', '3rd')).toEqual([3]); // live data: 3rd <weekday> of the month
     expect(parseFrequency('Every Other Week', '')).toBe('every other week');
-    expect(parseFrequency('Day of Month', '15')).toBe('day of month');
+    expect(parseFrequency('Contact For Hours', '')).toBe('contact for hours');
   });
   it('maps good records and skips bad ones without throwing', () => {
-    expect(feed.sites).toHaveLength(16);
-    expect(skipped.map(s => s.reason).sort()).toEqual(['inactive', 'no coordinates', 'no usable hours']);
+    expect(feed.sites).toHaveLength(18);
+    expect(skipped.map(s => s.reason).sort()).toEqual(['inactive', 'no coordinates', 'not approved for this map']);
   });
   it('merges same-time days and translates tags', () => {
     const w = byName('Watsonville Community');
@@ -46,6 +47,10 @@ describe('mapper', () => {
     expect(byName('Davenport').sessions).toEqual([{ days: [4], start: '11:00', end: '13:00' }]); // location hours fallback
     expect(byName('Soquel Diaper').services).toEqual(['diapers']);
     expect(byName('Corralitos').note).toEqual({ en: 'Runs during the school year.' });
+    expect(byName('Corralitos').requirements).toContain('kids_under_18');
+    expect(byName('Watsonville Community').requirements).toContain('no_id'); // from "No ID required" in qualifications
+    expect(byName('Watsonville Community').note).toEqual({ en: 'No ID required. All are welcome.' });
+    expect(byName('Ben Lomond').note).toEqual({ en: 'Santa Cruz County residents 60+' });
     expect(byName('Ben Lomond').requirements).toContain('appointment_needed');
     expect(byName('Ben Lomond').type).toBe('senior');
   });
@@ -82,6 +87,16 @@ describe('schedule (Pacific time)', () => {
     const k: Site = { ...byName('Corralitos'), sessions: [{ days: [4], start: '14:30', end: '16:00', validTo: '2027-06-10' }] };
     expect(siteStatus(k, pst('2027-06-10', '14:00')).state).toBe('open');
     expect(siteStatus(k, pst('2027-06-17', '15:00')).state).not.toBe('open');
+  });
+  it('call-for-hours and every-other-week sites are listed but never "open now"', () => {
+    const call = byName('La Selva');
+    expect(call.sessions).toEqual([]);
+    expect(call.hoursNote).toEqual({ en: 'Call for Hours' });
+    expect(siteStatus(call, pst('2026-12-15', '10:30')).state).toBe('none');
+    expect(sessionLines('en', call)).toEqual(['Call for hours']);
+    const eow = byName('Bonny Doon');
+    expect(siteStatus(eow, pst('2026-12-15', '10:30')).state).toBe('none'); // a Tuesday
+    expect(sessionLines('en', eow)).toEqual(['Every other Tuesday, 10:00 AM – noon (call to confirm which weeks)']);
   });
   it('uses Pacific time even across DST', () => {
     expect(localParts(new Date('2027-07-01T17:00:00Z')).minutes).toBe(10 * 60); // PDT
@@ -177,10 +192,10 @@ describe('sources', () => {
       return new Response(JSON.stringify({ value: list.slice(skip, skip + top) }));
     }) as any;
     const src = new ViverySource({ ...VIVERY_DEFAULTS, apiKey: 'k', pageSize: 5 }, f);
-    expect((await src.fetchFeed()).sites).toHaveLength(16);
+    expect((await src.fetchFeed()).sites).toHaveLength(18);
     expect(calls[0]).toMatchObject({ url: 'https://api.vivery.org/api/public/token', headers: { api_key: 'k' } });
     expect(calls[1].headers.Authorization).toBe('jwt-123');
-    expect(calls.filter(c => c.url.includes('/location?')).length).toBe(4); // 19 locations, 5 per page
+    expect(calls.filter(c => c.url.includes('/location?')).length).toBe(5); // 21 locations, 5 per page
   });
   it('Vivery source rejects HTTP errors so the last good copy stays', async () => {
     const bad = (async () => new Response('nope', { status: 503 })) as any;
@@ -200,8 +215,10 @@ describe('Vivery edge cases', () => {
   });
   it('counts hours it cannot show, and skips non-food programs', () => {
     const r = mapVivery({ locations: [loc()], programs: [prog({ LocationServiceSchedules: [{ Day: 'Tuesday', OpenTime: '9:00AM', CloseTime: '10:00AM', FrequencyType: 'Every Other Week', Frequency: '' }] })] });
-    expect(r.droppedHours).toEqual({ 'every other week': 1 });
-    expect(r.skipped[0].reason).toBe('no usable hours');
+    expect(r.feed.sites[0].sessions[0].everyOtherWeek).toBe(true);
+    const bad = mapVivery({ locations: [loc()], programs: [prog({ LocationServiceSchedules: [{ Day: 'Funday', OpenTime: 'late', CloseTime: 'later', FrequencyType: 'Every Week' }] })] });
+    expect(bad.droppedHours).toEqual({ 'unreadable day': 1 });
+    expect(bad.feed.sites[0].sessions).toEqual([]); // still listed, as call for hours
     const legal = mapVivery({ locations: [loc()], programs: [prog({ CategoryName: 'Legal Assistance', FoodCategoryName: '' })] });
     expect(legal.skipped[0].reason).toBe('no food programs');
   });

@@ -43,7 +43,8 @@ export default function SiteDetail() {
         {site.phone ? <View style={{ flex: 1 }}><Btn kind="sec" label={t('detail.call')} a11y={t('a11y.callSite', { name: site.name })} onPress={() => callNumber(site.phone!, t)} /></View> : null}
         <View style={{ flex: 1 }}><Btn kind="sec" label={t('detail.share')} onPress={() => shareSite(site, stTxt, t, HOTLINE)} /></View>
       </View>
-      <Blk><H>{t('detail.hours')}</H>{sessionLines(lang, site).map((l, i) => <P key={i}>{l}</P>)}</Blk>
+      <Blk><H>{t('detail.hours')}</H>{sessionLines(lang, site).map((l, i) => <P key={i}>{l}</P>)}
+        {site.hoursNote && (site.hoursNote[lang] ?? site.hoursNote.en) ? <P>{site.hoursNote[lang] ?? site.hoursNote.en}</P> : null}</Blk>
       {upcoming.length > 0 && <Blk><H>{t('detail.upcomingChanges')}</H>{upcoming.map(e => {
         const d = shortDate(lang, e.date);
         const line = e.closed ? t('detail.closedOn', { date: d }) : t('detail.changedOn', { date: d, hours: t('hours.range', { start: time(lang, toMin(e.start!)), end: time(lang, toMin(e.end!)) }) });

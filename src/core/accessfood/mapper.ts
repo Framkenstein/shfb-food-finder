@@ -48,21 +48,24 @@ export function parseTime(t: string | undefined): string | null {
 
 /**
  * Vivery's Frequency + FrequencyType → weeksOfMonth.
- * undefined = every week; [n] = nth weekday of the month; [-1] = last.
- * Returns a string reason when the app can't represent it:
- *  - "Every Other Week": Vivery stores no anchor week, so nobody can say which weeks.
- *  - "Day of Month": a calendar date each month, which the app doesn't model yet.
+ * undefined = every week; [n] = nth weekday of the month ("3rd Wednesday"); [-1] = last.
+ * In the live data both "Day of Month" and "Week Of Month" rows carry a weekday
+ * plus "1st".."4th", meaning the nth weekday of the month.
+ * Returns a string reason when the row isn't a fixed schedule:
+ *  - "every other week": Vivery stores no anchor week, so nobody can say which weeks.
+ *  - "contact for hours": no times; the row's note says what to do.
  */
 export function parseFrequency(type: string | undefined, freq: string | number | undefined): number[] | undefined | string {
   const t = (type ?? '').trim().toLowerCase();
   if (!t || t === 'every week' || t === 'weekly') return undefined;
-  if (t === 'week of month') {
-    const n = Number(freq);
-    return Number.isInteger(n) && n >= 1 && n <= 5 ? [n] : 'bad week of month';
-  }
-  if (t.startsWith('last')) return [-1];
   if (t === 'every other week') return 'every other week';
-  if (t === 'day of month') return 'day of month';
+  if (t.startsWith('contact')) return 'contact for hours';
+  if (t === 'week of month' || t === 'day of month' || t.startsWith('last')) {
+    const f = String(freq ?? '').trim().toLowerCase();
+    if (t.startsWith('last') || f.startsWith('last')) return [-1];
+    const n = Number(f.match(/^(\d)/)?.[1]);
+    return n >= 1 && n <= 5 ? [n] : `bad ${t}`;
+  }
   return `unknown frequency "${type}"`;
 }
 
@@ -79,7 +82,7 @@ const FEATURE_MAP: Array<[RegExp, Requirement]> = [
 ];
 
 /** Program keys whose string arrays we read for features (names aren't documented). */
-const FEATURE_KEY = /feature|item|offer|dietary|language/i;
+const FEATURE_KEY = /feature|item|offer|dietary|language|tag/i;
 
 const isTrue = (v: unknown) => v === true || (typeof v === 'string' && v.trim().toLowerCase() === 'true');
 const clean = (s: unknown) => (typeof s === 'string' ? s.trim() : '');
@@ -92,6 +95,20 @@ function approved(networks: ViveryNetwork[] | undefined, networkId?: number): bo
   return networks.some(n => isTrue(n.ApprovedInd) && (networkId === undefined || Number(n.NetworkId) === networkId));
 }
 
+/** Text with HTML tags and entities removed (Vivery's rich-text fields). */
+function plain(s: unknown): string {
+  return clean(s).replace(/<\/p>\s*<p>|<br\s*\/?>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, "'")
+    .replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+}
+
+/** Groups a program is limited to ("Only these groups"), e.g. "Children / Youth". */
+function audienceOnly(p: ViveryProgram): string[] {
+  const a = p.ProgramAudience as { Audience?: string; AudienceGroups?: unknown } | undefined;
+  if (!a || !/^only/i.test(clean(a.Audience)) || !Array.isArray(a.AudienceGroups)) return [];
+  return a.AudienceGroups.filter((g): g is string => typeof g === 'string');
+}
+
 function stringArrays(p: ViveryProgram): string[] {
   const out: string[] = [];
   for (const [k, v] of Object.entries(p)) {
@@ -102,15 +119,17 @@ function stringArrays(p: ViveryProgram): string[] {
   return out;
 }
 
-type SchedOut = { ok: Session } | { skip: string };
+type SchedOut = { ok: Session } | { skip: string } | { call: string };
 
 function mapSchedule(r: ViverySchedule): SchedOut {
+  const weeks = parseFrequency(r.FrequencyType, r.Frequency);
+  if (weeks === 'contact for hours') return { call: clean(r.Notes) };
   const day = parseDay(r.Day);
   const start = parseTime(r.OpenTime);
   const end = parseTime(r.CloseTime);
   if (day === null) return { skip: 'unreadable day' };
   if (!start || !end || end <= start) return { skip: 'unreadable time' };
-  const weeks = parseFrequency(r.FrequencyType, r.Frequency);
+  if (weeks === 'every other week') return { ok: { days: [day], start, end, everyOtherWeek: true } };
   if (typeof weeks === 'string') return { skip: weeks };
   const s: Session = { days: [day], start, end };
   if (weeks) s.weeksOfMonth = weeks;
@@ -125,7 +144,7 @@ function mapSchedule(r: ViverySchedule): SchedOut {
 function mergeSessions(list: Session[]): Session[] {
   const sameSlot = new Map<string, Session>();
   for (const s of list) for (const d of s.days) {
-    const k = [d, s.start, s.end, s.validFrom ?? '', s.validTo ?? ''].join('|');
+    const k = [d, s.start, s.end, s.validFrom ?? '', s.validTo ?? '', s.everyOtherWeek ? 'eow' : ''].join('|');
     const cur = sameSlot.get(k);
     if (!cur) { sameSlot.set(k, { ...s, days: [d], weeksOfMonth: s.weeksOfMonth && [...s.weeksOfMonth] }); continue; }
     if (!cur.weeksOfMonth || !s.weeksOfMonth) { delete cur.weeksOfMonth; continue; }
@@ -135,7 +154,7 @@ function mergeSessions(list: Session[]): Session[] {
   const byKey = new Map<string, Session>();
   for (const s of sameSlot.values()) {
     if (!s.weeksOfMonth) delete s.weeksOfMonth;
-    const k = [s.start, s.end, (s.weeksOfMonth ?? []).join(','), s.validFrom ?? '', s.validTo ?? ''].join('|');
+    const k = [s.start, s.end, (s.weeksOfMonth ?? []).join(','), s.validFrom ?? '', s.validTo ?? '', s.everyOtherWeek ? 'eow' : ''].join('|');
     const cur = byKey.get(k);
     if (cur) { for (const d of s.days) if (!cur.days.includes(d)) cur.days.push(d); cur.days.sort(); }
     else byKey.set(k, { ...s, days: [...s.days] });
@@ -228,22 +247,31 @@ function mapLocation(
   if (!summaries.length && (allPrograms.length || r.LocationServices?.length)) return 'no food programs';
 
   // Hours: program hours first, else the location's own hours.
+  // Sites without a fixed schedule are kept and shown as "call for hours",
+  // because the Food Locator lists them too.
+  const callNotes: string[] = [];
   const collect = (rows: ViverySchedule[]) => {
     const ok: Session[] = [];
-    for (const row of rows) { const m = mapSchedule(row); if ('ok' in m) ok.push(m.ok); else drop(m.skip); }
+    for (const row of rows) {
+      const m = mapSchedule(row);
+      if ('ok' in m) ok.push(m.ok);
+      else if ('call' in m) { if (m.call && !callNotes.includes(m.call)) callNotes.push(m.call); }
+      else drop(m.skip);
+    }
     return ok;
   };
   let sessions = collect(programs.flatMap(p => p.LocationServiceSchedules ?? []));
-  if (!sessions.length) sessions = collect(r.LocationSchedules ?? []);
+  if (!sessions.length && !callNotes.length) sessions = collect(r.LocationSchedules ?? []);
   sessions = mergeSessions(sessions);
-  if (!sessions.length) return 'no usable hours';
 
   // Services and type.
   const services = new Set<ServiceKind>();
   for (const p of programs) for (const s of servicesOf(p, stringArrays(p))) services.add(s);
   if (!programs.length) for (const s of summaries) for (const k of servicesOf(s)) services.add(k);
+  if ((r as { LocationTags?: unknown }).LocationTags && JSON.stringify((r as { LocationTags?: unknown }).LocationTags).match(/diaper/i)) services.add('diapers');
   if (!services.size) services.add('food_distribution');
-  const names = [name, ...summaries.map(s => `${clean(s.LocationServiceName)} ${clean(s.FoodCategoryName)}`)].join(' | ');
+  const onlyFor = programs.flatMap(audienceOnly);
+  const names = [name, ...summaries.map(s => `${clean(s.LocationServiceName)} ${clean(s.FoodCategoryName)}`), ...onlyFor].join(' | ');
   const type: SiteType = TYPE_MAP.find(([re]) => re.test(names))?.[1]
     ?? (services.has('food_distribution') ? 'pantry' : services.has('meal') ? 'meal' : 'other');
 
@@ -257,6 +285,9 @@ function mapLocation(
     if (hit) add(hit[1]);
   }
   if (services.has('diapers')) add('diapers_available');
+  const quals = programs.map(p => plain(p.ProgramQualifications)).filter(Boolean);
+  if (quals.some(q => /no (proof|id\b|identification)|without .*\bid\b|no se requieren/i.test(q))) add('no_id');
+  if (onlyFor.some(g => /child|youth/i.test(g))) add('kids_under_18');
 
   // Date exceptions: location-level ones apply to the whole site. Program-level
   // closures only close the site when every program with hours is closed that day;
@@ -278,7 +309,10 @@ function mapLocation(
   const exceptions = [...exByDate.values()].sort((a, b) => a.date.localeCompare(b.date));
 
   // Announcements from the location and its food programs, shown as written.
-  const notes = [...new Set([clean(r.Notes), ...programs.map(p => clean(p.Notes))].filter(Boolean))];
+  // plus who the program is for, in the food bank's words.
+  const audienceNotes = programs.map(p => clean((p.ProgramAudience as { AudienceSpecialNote?: string } | undefined)?.AudienceSpecialNote));
+  const notes = [...new Set([plain(r.Notes), ...programs.map(p => plain(p.Notes)), ...quals, ...audienceNotes]
+    .filter(n => n && !/^(none|n\/a)$/i.test(n)))];
 
   let website = clean(r.Website);
   if (website && !/^https?:\/\//i.test(website)) website = `https://${website}`;
@@ -298,6 +332,7 @@ function mapLocation(
     phone: clean(r.Phone) || undefined,
     website: website || undefined,
     sessions,
+    hoursNote: callNotes.length ? { en: callNotes.join('\n') } : undefined,
     exceptions,
     requirements,
     note: notes.length ? { en: notes.join('\n') } : undefined,

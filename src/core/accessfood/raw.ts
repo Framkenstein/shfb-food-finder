@@ -19,9 +19,9 @@ export interface ViverySchedule {
   /** "9:30 AM" (location) or "9:30AM" (program), Pacific for our sites. */
   OpenTime?: string;
   CloseTime?: string;
-  /** "1".."5" or "" */
+  /** "1st".."4th" (live data) or "" */
   Frequency?: string | number;
-  /** "Every Week" | "Every Other Week" | "Week of Month" | "Day of Month" (more may be added) */
+  /** "Every Week" | "Every Other Week" | "Week Of Month" | "Day of Month" | "Contact For Hours" (live data) */
   FrequencyType?: string;
   Notes?: string;
 }
@@ -90,7 +90,13 @@ export interface ViveryProgram {
   LocationServiceSchedules?: ViverySchedule[];
   LocationServiceSpecialHours?: ViverySpecialHours[];
   Networks?: ViveryNetwork[];
+  /** e.g. { Audience: "Only these groups", AudienceGroups: ["Children / Youth"], AudienceSpecialNote: "" } */
+  ProgramAudience?: unknown;
+  /** Free text, sometimes HTML, e.g. "No ID required". */
+  ProgramQualifications?: string;
   /**
+   * Seen in live data: LocationServiceFoodProgramFeatures, LocationServiceItemsOffered,
+   * LocationServiceLanguagesSpoken, LocationServiceDietaryOptionsAvailable, ProgramTags.
    * The docs don't list field names for program features, items offered,
    * dietary options or languages. The mapper reads any string array whose
    * key mentions feature, item, offer, dietary or language, so it picks them
