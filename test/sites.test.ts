@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { rows, split } from '../src/ui/sites';
-import { mapResponse } from '../src/core/accessfood/mapper';
-import sample from '../src/core/mock/accessfood-sample.json';
+import { mapVivery } from '../src/core/accessfood/mapper';
+import sample from '../src/core/mock/vivery-sample.json';
 
-const { feed } = mapResponse(sample as any);
+const { feed } = mapVivery(sample as any);
 const santaCruz = { lat: 36.9741, lon: -122.0308 };
 const watsonville = { lat: 36.9105, lon: -121.7569 };
 const thu1030 = new Date('2026-12-10T10:30:00-08:00'); // 2nd Thursday

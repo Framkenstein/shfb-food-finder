@@ -1,0 +1,1688 @@
+{
+ "_comment": "SAMPLE DATA in Vivery's API shape. Not real sites, hours or phone numbers.",
+ "fetchedAt": "2026-12-12T08:00:00Z",
+ "locations": [
+  {
+   "LocationId": 1001,
+   "LocationName": "Watsonville Community Pantry",
+   "Notes": "",
+   "Address1": "215 Main St",
+   "Address2": "",
+   "City": "Watsonville",
+   "State": "CA",
+   "ZipCode": "95076",
+   "Country": "US",
+   "Phone": "831-555-0142",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.912,
+   "Longitude": -121.756,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1002,
+   "LocationName": "Pajaro Valley Produce Drop",
+   "Notes": "",
+   "Address1": "2601 E Lake Ave (Fairgrounds lot)",
+   "Address2": "",
+   "City": "Watsonville",
+   "State": "CA",
+   "ZipCode": "95076",
+   "Country": "US",
+   "Phone": "831-555-0188",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.925,
+   "Longitude": -121.743,
+   "FreshnessDate": "2026-11-30",
+   "LastUpdated": "2026-11-30T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Mobile Produce",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Pop-Up/Mobile Resource"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1003,
+   "LocationName": "Freedom Family Market",
+   "Notes": "",
+   "Address1": "60 Airport Blvd",
+   "Address2": "",
+   "City": "Freedom",
+   "State": "CA",
+   "ZipCode": "95019",
+   "Country": "US",
+   "Phone": "831-555-0117",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.934,
+   "Longitude": -121.787,
+   "FreshnessDate": "2026-12-02",
+   "LastUpdated": "2026-12-02T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Family Market",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1004,
+   "LocationName": "Live Oak Neighborhood Pantry",
+   "Notes": "",
+   "Address1": "1740 17th Ave",
+   "Address2": "",
+   "City": "Santa Cruz",
+   "State": "CA",
+   "ZipCode": "95062",
+   "Country": "US",
+   "Phone": "831-555-0163",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.978,
+   "Longitude": -121.983,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1005,
+   "LocationName": "Downtown Community Meal",
+   "Notes": "",
+   "Address1": "115 Cedar St",
+   "Address2": "",
+   "City": "Santa Cruz",
+   "State": "CA",
+   "ZipCode": "95060",
+   "Country": "US",
+   "Phone": "831-555-0101",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.973,
+   "Longitude": -122.027,
+   "FreshnessDate": "2026-12-03",
+   "LastUpdated": "2026-12-03T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Community Lunch",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Hot/Cold Meal Program"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1006,
+   "LocationName": "Westside Senior Brown Bag",
+   "Notes": "",
+   "Address1": "301 Bay St",
+   "Address2": "",
+   "City": "Santa Cruz",
+   "State": "CA",
+   "ZipCode": "95060",
+   "Country": "US",
+   "Phone": "831-555-0129",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.962,
+   "Longitude": -122.04,
+   "FreshnessDate": "2026-11-28",
+   "LastUpdated": "2026-11-28T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Senior Brown Bag",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1007,
+   "LocationName": "Capitola Village Pantry",
+   "Notes": "",
+   "Address1": "420 Capitola Ave",
+   "Address2": "",
+   "City": "Capitola",
+   "State": "CA",
+   "ZipCode": "95010",
+   "Country": "US",
+   "Phone": "831-555-0175",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.977,
+   "Longitude": -121.954,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1008,
+   "LocationName": "Aptos Community Pantry",
+   "Notes": "",
+   "Address1": "7975 Soquel Dr",
+   "Address2": "",
+   "City": "Aptos",
+   "State": "CA",
+   "ZipCode": "95003",
+   "Country": "US",
+   "Phone": "831-555-0136",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.976,
+   "Longitude": -121.9,
+   "FreshnessDate": "2026-11-30",
+   "LastUpdated": "2026-11-30T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1009,
+   "LocationName": "Scotts Valley Food Share",
+   "Notes": "",
+   "Address1": "5 Victor Sq",
+   "Address2": "",
+   "City": "Scotts Valley",
+   "State": "CA",
+   "ZipCode": "95066",
+   "Country": "US",
+   "Phone": "831-555-0154",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.05,
+   "Longitude": -122.013,
+   "FreshnessDate": "2026-11-29",
+   "LastUpdated": "2026-11-29T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Food Share",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1010,
+   "LocationName": "Felton Mountain Pantry",
+   "Notes": "",
+   "Address1": "6191 Hwy 9",
+   "Address2": "",
+   "City": "Felton",
+   "State": "CA",
+   "ZipCode": "95018",
+   "Country": "US",
+   "Phone": "831-555-0193",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.052,
+   "Longitude": -122.073,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1011,
+   "LocationName": "Boulder Creek Produce Drop",
+   "Notes": "",
+   "Address1": "13200 Central Ave",
+   "Address2": "",
+   "City": "Boulder Creek",
+   "State": "CA",
+   "ZipCode": "95006",
+   "Country": "US",
+   "Phone": "831-555-0147",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.126,
+   "Longitude": -122.121,
+   "FreshnessDate": "2026-11-27",
+   "LastUpdated": "2026-11-27T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Mobile Produce",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Pop-Up/Mobile Resource"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1012,
+   "LocationName": "Corralitos Kids Pantry",
+   "Notes": "",
+   "Address1": "1 Green Valley Rd (Green Valley School)",
+   "Address2": "",
+   "City": "Watsonville",
+   "State": "CA",
+   "ZipCode": "95076",
+   "Country": "US",
+   "Phone": "831-555-0111",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.989,
+   "Longitude": -121.806,
+   "FreshnessDate": "2026-12-02",
+   "LastUpdated": "2026-12-02T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Kids Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1013,
+   "LocationName": "Watsonville Evening Meal",
+   "Notes": "",
+   "Address1": "34 Rodriguez St",
+   "Address2": "",
+   "City": "Watsonville",
+   "State": "CA",
+   "ZipCode": "95076",
+   "Country": "US",
+   "Phone": "831-555-0158",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.909,
+   "Longitude": -121.759,
+   "FreshnessDate": "2026-12-02",
+   "LastUpdated": "2026-12-02T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Evening Meal",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Hot/Cold Meal Program"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1014,
+   "LocationName": "Davenport Coast Pantry",
+   "Notes": "",
+   "Address1": "450 Hwy 1",
+   "Address2": "",
+   "City": "Davenport",
+   "State": "CA",
+   "ZipCode": "95017",
+   "Country": "US",
+   "Phone": "831-555-0170",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.012,
+   "Longitude": -122.192,
+   "FreshnessDate": "2026-11-30",
+   "LastUpdated": "2026-11-30T17:00:00Z",
+   "LocationSchedules": [
+    {
+     "Day": "Thursday",
+     "OpenTime": "11:00 AM",
+     "CloseTime": "1:00 PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1015,
+   "LocationName": "Ben Lomond Senior Lunch",
+   "Notes": "",
+   "Address1": "9400 Mill St",
+   "Address2": "",
+   "City": "Ben Lomond",
+   "State": "CA",
+   "ZipCode": "95005",
+   "Country": "US",
+   "Phone": "831-555-0124",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.089,
+   "Longitude": -122.086,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Senior Lunch",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Hot/Cold Meal Program"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1016,
+   "LocationName": "Soquel Diaper Bank",
+   "Notes": "",
+   "Address1": "4800 Soquel Dr",
+   "Address2": "",
+   "City": "Soquel",
+   "State": "CA",
+   "ZipCode": "95073",
+   "Country": "US",
+   "Phone": "831-555-0109",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.988,
+   "Longitude": -121.957,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Diaper Distribution",
+     "CategoryName": "Distribution of Non-Food Items",
+     "FoodCategoryName": ""
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1017,
+   "LocationName": "La Selva Beach Pantry",
+   "Notes": "",
+   "Address1": "314 Estrella Ave",
+   "Address2": "",
+   "City": "La Selva Beach",
+   "State": "CA",
+   "ZipCode": "95076",
+   "Country": "US",
+   "Phone": "831-555-0182",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 36.936,
+   "Longitude": -121.864,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 1018,
+   "LocationName": "Bonny Doon Pantry",
+   "Notes": "",
+   "Address1": "100 Pine Flat Rd",
+   "Address2": "",
+   "City": "Bonny Doon",
+   "State": "CA",
+   "ZipCode": "95060",
+   "Country": "US",
+   "Phone": "831-555-0185",
+   "Website": "",
+   "LocationFeatures": [],
+   "ActiveInd": true,
+   "Latitude": 37.04,
+   "Longitude": -122.15,
+   "FreshnessDate": "2026-12-01",
+   "LastUpdated": "2026-12-01T17:00:00Z",
+   "LocationSchedules": [],
+   "LocationSpecialHours": [],
+   "LocationServices": [
+    {
+     "LocationServiceId": 0,
+     "LocationServiceName": "Pantry",
+     "CategoryName": "Food Program",
+     "FoodCategoryName": "Food Distribution"
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 9001,
+   "LocationName": "Test record: no coordinates",
+   "ActiveInd": true,
+   "Latitude": null,
+   "Longitude": null,
+   "LocationSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "9:00 AM",
+     "CloseTime": "10:00 AM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 9002,
+   "LocationName": "Test record: inactive",
+   "ActiveInd": false,
+   "Latitude": 36.97,
+   "Longitude": -122.0,
+   "LocationSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "9:00 AM",
+     "CloseTime": "10:00 AM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationId": 9003,
+   "LocationName": "Test record: unapproved",
+   "ActiveInd": true,
+   "Latitude": 36.97,
+   "Longitude": -122.0,
+   "LocationSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "9:00 AM",
+     "CloseTime": "10:00 AM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "False"
+    }
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "LocationServiceId": 5001,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1001,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "9:00AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Wednesday",
+     "OpenTime": "9:00AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Friday",
+     "OpenTime": "9:00AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [
+    {
+     "SpecialDate": "2026-12-25",
+     "ClosedInd": "Closed",
+     "OpenTime": "",
+     "CloseTime": "",
+     "Notes": "Closed for Christmas"
+    },
+    {
+     "SpecialDate": "2027-01-01",
+     "ClosedInd": "Closed",
+     "OpenTime": "",
+     "CloseTime": "",
+     "Notes": "Closed for New Year's Day"
+    }
+   ],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins",
+    "Grocery / Client Choice"
+   ],
+   "LocationServiceItemsOffered": [
+    "Fruits & Vegetables",
+    "Diapers"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English",
+    "Spanish"
+   ],
+   "ProgramQualifications": "<p>No ID required. All are welcome.</p>",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5002,
+   "LocationServiceName": "Mobile Produce",
+   "LocationId": 1002,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Pop-Up/Mobile Resource",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Thursday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "2nd",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "4th",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Curbside Pickup / Drive Through"
+   ],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English",
+    "Spanish"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5003,
+   "LocationServiceName": "Family Market",
+   "LocationId": 1003,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Tuesday",
+     "OpenTime": "2:00PM",
+     "CloseTime": "5:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "2:00PM",
+     "CloseTime": "5:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English",
+    "Spanish"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5004,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1004,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Thursday",
+     "OpenTime": "9:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Saturday",
+     "OpenTime": "9:00AM",
+     "CloseTime": "11:00AM",
+     "Frequency": "1st",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins"
+   ],
+   "LocationServiceItemsOffered": [
+    "Diapers"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5005,
+   "LocationServiceName": "Community Lunch",
+   "LocationId": 1005,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Hot/Cold Meal Program",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Sunday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Monday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Tuesday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Wednesday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Friday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Saturday",
+     "OpenTime": "11:30AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [
+    {
+     "SpecialDate": "2026-12-24",
+     "ClosedInd": "Open",
+     "OpenTime": "11:00AM",
+     "CloseTime": "12:00PM",
+     "Notes": "Early close for Christmas Eve"
+    }
+   ],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins"
+   ],
+   "LocationServiceItemsOffered": [
+    "Sit Down Meals"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5006,
+   "LocationServiceName": "Senior Brown Bag",
+   "LocationId": 1006,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "11:30AM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Wednesday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "11:30AM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins"
+   ],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5007,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1007,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "3:00PM",
+     "CloseTime": "6:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "3:00PM",
+     "CloseTime": "6:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5008,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1008,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Tuesday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins"
+   ],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5009,
+   "LocationServiceName": "Food Share",
+   "LocationId": 1009,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Wednesday",
+     "OpenTime": "4:00PM",
+     "CloseTime": "6:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Saturday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "4th",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5010,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1010,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Thursday",
+     "OpenTime": "1:00PM",
+     "CloseTime": "4:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5011,
+   "LocationServiceName": "Mobile Produce",
+   "LocationId": 1011,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Pop-Up/Mobile Resource",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Friday",
+     "OpenTime": "11:00AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "1st",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    },
+    {
+     "Day": "Friday",
+     "OpenTime": "11:00AM",
+     "CloseTime": "1:00PM",
+     "Frequency": "3rd",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Curbside Pickup / Drive Through"
+   ],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5012,
+   "LocationServiceName": "Kids Pantry",
+   "LocationId": 1012,
+   "Notes": "Runs during the school year.",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Thursday",
+     "OpenTime": "2:30PM",
+     "CloseTime": "4:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [
+    "Diapers"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English",
+    "Spanish"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "Only these groups",
+    "AudienceGroups": [
+     "Children / Youth"
+    ],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5013,
+   "LocationServiceName": "Evening Meal",
+   "LocationId": 1013,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Hot/Cold Meal Program",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Monday",
+     "OpenTime": "5:00PM",
+     "CloseTime": "6:30PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Tuesday",
+     "OpenTime": "5:00PM",
+     "CloseTime": "6:30PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Wednesday",
+     "OpenTime": "5:00PM",
+     "CloseTime": "6:30PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "5:00PM",
+     "CloseTime": "6:30PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Friday",
+     "OpenTime": "5:00PM",
+     "CloseTime": "6:30PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins"
+   ],
+   "LocationServiceItemsOffered": [
+    "Sit Down Meals"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English",
+    "Spanish"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5014,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1014,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Accepts Walk-Ins"
+   ],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5015,
+   "LocationServiceName": "Senior Lunch",
+   "LocationId": 1015,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Hot/Cold Meal Program",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Tuesday",
+     "OpenTime": "12:00PM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    },
+    {
+     "Day": "Thursday",
+     "OpenTime": "12:00PM",
+     "CloseTime": "1:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [
+    "Reservations"
+   ],
+   "LocationServiceItemsOffered": [
+    "Sit Down Meals"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "Only these groups",
+    "AudienceGroups": [
+     "Older Adults / Seniors"
+    ],
+    "AudienceSpecialNote": "Santa Cruz County residents 60+"
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5016,
+   "LocationServiceName": "Diaper Distribution",
+   "LocationId": 1016,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Distribution of Non-Food Items",
+   "FoodCategoryName": "",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Wednesday",
+     "OpenTime": "3:00PM",
+     "CloseTime": "5:00PM",
+     "Frequency": "2nd",
+     "FrequencyType": "Day of Month",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [
+    "Diapers"
+   ],
+   "LocationServiceLanguagesSpoken": [
+    "English",
+    "Spanish"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5017,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1017,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "",
+     "OpenTime": "",
+     "CloseTime": "",
+     "Frequency": "",
+     "FrequencyType": "Contact For Hours",
+     "Notes": "Call for Hours"
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  },
+  {
+   "LocationServiceId": 5018,
+   "LocationServiceName": "Pantry",
+   "LocationId": 1018,
+   "Notes": "",
+   "ActiveInd": true,
+   "CategoryName": "Food Program",
+   "FoodCategoryName": "Food Distribution",
+   "LocationServiceSchedules": [
+    {
+     "Day": "Tuesday",
+     "OpenTime": "10:00AM",
+     "CloseTime": "12:00PM",
+     "Frequency": "",
+     "FrequencyType": "Every Other Week",
+     "Notes": ""
+    }
+   ],
+   "LocationServiceSpecialHours": [],
+   "LocationServiceFoodProgramFeatures": [],
+   "LocationServiceItemsOffered": [],
+   "LocationServiceLanguagesSpoken": [
+    "English"
+   ],
+   "ProgramQualifications": "",
+   "ProgramAudience": {
+    "Audience": "",
+    "AudienceGroups": [],
+    "AudienceSpecialNote": ""
+   },
+   "Networks": [
+    {
+     "NetworkId": 75,
+     "NetworkName": "Second Harvest Food Bank Santa Cruz County",
+     "ExternalID": "",
+     "ApprovedInd": "True"
+    }
+   ]
+  }
+ ]
+}

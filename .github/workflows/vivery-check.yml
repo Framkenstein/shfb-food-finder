@@ -1,0 +1,29 @@
+# Pulls the live Vivery data and reports how it maps. Publishes nothing.
+# Output: a summary in the log, plus an artifact (kept 3 days) with the raw
+# data (staff names, emails and contact fields removed) and the mapped sites.
+name: Vivery data check
+on:
+  workflow_dispatch:
+  push:
+    branches: [vivery-api]
+    paths: ['src/core/**', 'scripts/publish-snapshot.ts', '.github/workflows/vivery-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx vite-node scripts/publish-snapshot.ts --check out
+        env:
+          VIVERY_API_KEY: ${{ secrets.VIVERY_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vivery-check
+          path: out
+          retention-days: 3

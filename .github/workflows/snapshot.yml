@@ -1,7 +1,6 @@
 # Publishes sites.json for the app every hour. OFF until Vivery access exists:
 # set repository variable SNAPSHOT_ENABLED=true and secret VIVERY_API_KEY.
-# Hosting: GitHub Pages (a private repo needs a paid GitHub plan for Pages;
-# otherwise point this at another static host). Access logs: see build pack privacy note.
+# Hosting: GitHub Pages on this (public) repo: https://framkenstein.github.io/shfb-food-finder/sites.json
 name: Publish site snapshot
 on:
   schedule:

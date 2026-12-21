@@ -33,7 +33,7 @@ export function addDays(y: number, m: number, d: number, n: number) {
 const daysInMonth = (y: number, m: number) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 
 export function sessionOccurs(s: Session, day: { y: number; m: number; d: number; weekday: Weekday; ymd: string }): boolean {
-  if (!s.days.includes(day.weekday)) return false;
+  if (s.everyOtherWeek || !s.days.includes(day.weekday)) return false;
   if (s.validFrom && day.ymd < s.validFrom) return false;
   if (s.validTo && day.ymd > s.validTo) return false;
   if (!s.weeksOfMonth) return true;
