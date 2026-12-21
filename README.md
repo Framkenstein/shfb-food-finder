@@ -28,6 +28,7 @@ Built with Expo (React Native) and TypeScript.
 | `scripts/strings.py` | **Single source of every UI string.** Edit there, then `npm run strings`. |
 | `review/spanish-review.csv` | All strings for the Spanish reviewer. |
 | `docs/vivery-questions.md` | What we need Vivery to confirm. |
+| `docs/privacy-policy.md` | Draft bilingual privacy policy for the food bank's website (the stores need a public URL for it). |
 
 ## Run
 ```
@@ -36,6 +37,14 @@ npm test            # core tests
 npm run typecheck
 npx expo start      # app (Expo Go or a development build)
 ```
+
+## Try it on your phone
+1. Install **Expo Go** from the App Store or Google Play.
+2. On a computer with Node 22: `git clone` this repo, then `npm ci` and `npx expo start`.
+3. Scan the QR code that appears: with the Camera app on iPhone, or from inside Expo Go on Android. Phone and computer must be on the same Wi-Fi network. If they aren't, use `npx expo start --tunnel`.
+4. To test offline, open the app once, then turn on airplane mode and reopen it.
+
+For an installable test build without a computer running: `npx eas-cli@latest build --profile preview --platform android` (needs a free Expo account) gives you an APK link to share with testers.
 
 ## When the Vivery API arrives
 1. Get a real sample response and add it as a test fixture.
