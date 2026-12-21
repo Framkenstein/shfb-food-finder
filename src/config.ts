@@ -4,8 +4,8 @@
  *  - 'snapshot': the published sites.json built hourly from Vivery (production)
  * The app never calls Vivery itself, so the Vivery key never ships in the app.
  */
-export const DATA_SOURCE: 'mock' | 'snapshot' = 'mock';
-export const SNAPSHOT_URL = 'https://TODO-host/sites.json';
+export const DATA_SOURCE: 'mock' | 'snapshot' = 'snapshot';
+export const SNAPSHOT_URL = 'https://framkenstein.github.io/shfb-food-finder/sites.json';
 export const HOTLINE = '831-662-0991';
 export const SITE = 'https://www.thefoodbank.org/';
 export const LINKS = {
