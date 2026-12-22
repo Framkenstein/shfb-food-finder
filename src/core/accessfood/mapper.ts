@@ -195,7 +195,10 @@ const TYPE_MAP: Array<[RegExp, SiteType]> = [
   [/kid|child|school|youth/i, 'kids'],
 ];
 
-export interface MapOptions { networkId?: number; now?: Date }
+/** Santa Cruz County plus a margin (Pajaro, just over the Monterey County line, stays in). */
+export const SERVICE_AREA = { minLat: 36.8, maxLat: 37.3, minLon: -122.35, maxLon: -121.55 };
+
+export interface MapOptions { networkId?: number; now?: Date; area?: typeof SERVICE_AREA | null }
 export interface MapResult {
   feed: Feed;
   skipped: Array<{ id: string; reason: string }>;
@@ -221,6 +224,13 @@ export function mapVivery(data: ViveryData, opts: MapOptions = {}): MapResult {
   const sites: Site[] = [];
   for (const loc of data.locations ?? []) {
     const id = String(loc.LocationId ?? loc.LocationName ?? '?');
+    const area = opts.area === undefined ? SERVICE_AREA : opts.area;
+    const lat = Number(loc.Latitude), lon = Number(loc.Longitude);
+    if (area && Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)
+      && (lat < area.minLat || lat > area.maxLat || lon < area.minLon || lon > area.maxLon)) {
+      skipped.push({ id, reason: 'outside Santa Cruz County' });
+      continue;
+    }
     const out = mapLocation(loc, programsByLoc.get(String(loc.LocationId)) ?? [], networkId, drop);
     if (typeof out === 'string') skipped.push({ id, reason: out });
     else sites.push(out);
