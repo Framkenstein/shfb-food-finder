@@ -31,13 +31,31 @@ jobs:
           java-version: 17
           cache: gradle
           cache-dependency-path: package-lock.json # android/ is generated later, so it has no files to hash yet
-      - run: npm ci
-      - run: npm run bundle-feed
-      - run: npx expo prebuild --platform android --no-install
+      # On pull requests, reuse the app if nothing in it changed (a build takes about 15 minutes).
+      - uses: actions/cache/restore@v4
+        id: built
+        if: github.event_name == 'pull_request'
+        with:
+          path: out/food-finder-test.apk
+          key: apk-${{ hashFiles('src/**', 'assets/**', 'locales/**', 'app.json', 'app.config.ts', 'package-lock.json', 'react-native.config.js') }}
+      - name: Prepare the Android project
+        if: steps.built.outputs.cache-hit != 'true'
+        run: |
+          npm ci
+          npm run bundle-feed
+          npx expo prebuild --platform android --no-install
       - name: Build
+        if: steps.built.outputs.cache-hit != 'true'
         working-directory: android
         run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
-      - run: mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/food-finder-test.apk && ls -la out
+      - name: Collect the app
+        if: steps.built.outputs.cache-hit != 'true'
+        run: mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/food-finder-test.apk && ls -la out
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'pull_request' && steps.built.outputs.cache-hit != 'true'
+        with:
+          path: out/food-finder-test.apk
+          key: ${{ steps.built.outputs.cache-primary-key }}
       - name: Privacy check on the finished app
         run: |
           apk="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"

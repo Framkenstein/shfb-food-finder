@@ -5,6 +5,8 @@
 set -euo pipefail
 apk=$1; shots=$2; pkg=org.thefoodbank.foodfinder.test
 sdk=$ANDROID_HOME; export PATH="$sdk/cmdline-tools/latest/bin:$sdk/platform-tools:$sdk/emulator:$PATH"
+# Say where the virtual phone lives: avdmanager and the emulator pick different defaults on GitHub.
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 image="system-images;android-35;google_apis;x86_64"
 
 yes | sdkmanager --licenses >/dev/null 2>&1 || true
@@ -12,8 +14,9 @@ sdkmanager --install emulator platform-tools "$image" >/dev/null
 echo no | avdmanager create avd -n smoke -k "$image" -d pixel_6 --force >/dev/null
 emulator -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 3072 >/tmp/emulator.log 2>&1 &
 trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
-timeout 120 adb wait-for-device
-timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done'
+noboot() { echo "The emulator did not start:"; tail -40 /tmp/emulator.log; exit 1; }
+timeout 120 adb wait-for-device || noboot
+timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || noboot
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell input keyevent 82
