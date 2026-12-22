@@ -25,11 +25,12 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
           cache: gradle
+          cache-dependency-path: package-lock.json # android/ is generated later, so it has no files to hash yet
       - run: npm ci
       - run: npm run bundle-feed
       - run: npx expo prebuild --platform android --no-install
