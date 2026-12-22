@@ -3,6 +3,7 @@ import { RefreshControl, ScrollView, Text, View, Pressable } from 'react-native'
 import { router } from 'expo-router';
 import { useApp } from '../../state/AppData';
 import { Banners, Chip, Header, HotlineCard, SiteRow, s, useFs } from '../../ui/kit';
+import { InstallTip } from '../../ui/InstallTip';
 import { LocationChoice, TownPicker } from '../../ui/LocationSheets';
 import { rows, split, type Filter } from '../../ui/sites';
 import type { ServiceKind } from '../../core/types';
@@ -60,6 +61,7 @@ export default function FindFood() {
           <Chip label={t('filter.all')} on={filter === 'all'} onPress={() => setFilter('all')} />
           {SERVICES.map(k => <Chip key={k} label={t(`filter.${k}`)} on={service === k} onPress={() => setService(service === k ? null : k)} />)}
         </ScrollView>
+        <InstallTip />
         {body}
         <HotlineCard />
       </ScrollView>

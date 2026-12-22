@@ -15,6 +15,10 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run typecheck
+      - name: Web version builds
+        run: npm run build:web
+        env:
+          WEB_BASE_URL: /shfb-food-finder
       - name: Strings are in sync with scripts/strings.py
         run: |
           npm run strings

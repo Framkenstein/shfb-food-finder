@@ -149,6 +149,11 @@ S = [
 ("maps.sub","Sheet","Choose a maps app:","Elija una aplicación de mapas:"),
 ("map.bay","Map label","Monterey Bay","Bahía de Monterey"),
 ("map.label","Screen reader label for the map","Map of food sites","Mapa de sitios de comida"),
+("map.zoomIn","Screen reader: map + button","Zoom in","Acercar"),
+("map.zoomOut","Screen reader: map − button","Zoom out","Alejar"),
+("map.group","Screen reader: several pins close together. {n} = 5","{n} food sites here. Zoom in to see them.","{n} sitios de comida aquí. Acerque para verlos."),
+("install.title","Web version on iPhone, tip card","Add this app to your home screen","Agregue esta aplicación a su pantalla de inicio"),
+("install.body","Web version on iPhone, tip card (use Apple's own button names)","Tap the Share button, then “Add to Home Screen”. It will open like an app and work with no signal.","Toque el botón Compartir y luego “Agregar a inicio”. Se abrirá como una aplicación y funcionará sin señal."),
 # Accessibility labels (screen readers)
 ("a11y.logo","Screen reader: logo","Second Harvest Food Bank Santa Cruz County","Second Harvest Food Bank del condado de Santa Cruz"),
 ("a11y.langSwitch","Screen reader: EN/ES switch","Language","Idioma"),

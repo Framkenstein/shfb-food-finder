@@ -4,9 +4,11 @@ A free iOS and Android app for Second Harvest Food Bank Santa Cruz County. It sh
 nearest open food distribution sites in English and Spanish, works offline, and has no
 accounts and collects no data.
 
-**Status (Dec 2026):** the data layer follows Vivery's API docs (https://food-access.readme.io/),
-the source behind the food bank's Food Locator. The app still runs on **sample data** in Vivery's
-shape until the hourly snapshot is switched on. The sample sites, hours and phone numbers are not real.
+**Status (Dec 2026):** runs on the live site list, published hourly from Vivery, the source behind the
+food bank's Food Locator. Two ways to try it on a phone:
+
+- **iPhone or Android, nothing to install:** https://framkenstein.github.io/shfb-food-finder/ then "Add to Home Screen".
+- **Android app:** [food-finder-test.apk](https://github.com/Framkenstein/shfb-food-finder/releases/download/android-test/food-finder-test.apk), rebuilt by `.github/workflows/android.yml`. Test signing only, not for Google Play.
 
 Built with Expo (React Native) and TypeScript.
 
@@ -23,7 +25,11 @@ Built with Expo (React Native) and TypeScript.
 | `src/core/i18n/` | `en.json`, `es.json` (generated) and formatting. |
 | `src/core/mock/vivery-sample.json` | 16 sample sites in Vivery's shape plus 3 deliberately broken records (`scripts/mock.py`). |
 | `scripts/publish-snapshot.ts` | Hourly job: Vivery → `sites.json`. `--check` prints a summary of the live data instead (workflow "Vivery data check"). |
-| `src/core/data/bundled.json` | Site list baked into the app for first launch with no signal (`npm run bundle-feed`). |
+| `src/core/data/bundled.json` | Real site list baked into the app for first launch with no signal. `npm run bundle-feed` refreshes it from the published list. |
+| `src/ui/SiteMap.tsx` | Offline map for Android and web, drawn from `src/core/data/basemap.json` (`scripts/basemap.py`, Natural Earth, public domain). No map company, no key. `SiteMap.ios.tsx` uses Apple Maps. |
+| `app.config.ts` | Per-build settings (test app, web path). The rest is in `app.json`. |
+| `scripts/finish-web.mjs` | Makes the web version installable and usable offline (`npm run build:web`). |
+| `scripts/android-smoke.sh` | Emulator check: opens the app, uses it, then reopens it in airplane mode. |
 | `src/config.ts` | Data source switch, hotline, website links. |
 | `scripts/strings.py` | **Single source of every UI string.** Edit there, then `npm run strings`. |
 | `review/spanish-review.csv` | All strings for the Spanish reviewer. |
@@ -38,19 +44,13 @@ npm run typecheck
 npx expo start      # app (Expo Go or a development build)
 ```
 
-## Try it on your phone
+## Run your own copy on a phone
 1. Install **Expo Go** from the App Store or Google Play.
 2. On a computer with Node 22: `git clone` this repo, then `npm ci` and `npx expo start`.
 3. Scan the QR code that appears: with the Camera app on iPhone, or from inside Expo Go on Android. Phone and computer must be on the same Wi-Fi network. If they aren't, use `npx expo start --tunnel`.
 4. To test offline, open the app once, then turn on airplane mode and reopen it.
 
 For an installable test build without a computer running: `npx eas-cli@latest build --profile preview --platform android` (needs a free Expo account) gives you an APK link to share with testers.
-
-## When the Vivery API arrives
-1. Get a real sample response and add it as a test fixture.
-2. Update `raw.ts` and `mapper.ts` until `npm test` passes against it.
-3. Pick snapshot or direct in `src/config.ts`.
-4. Schedule logic, cache, strings and screens should not need to change.
 
 ## Privacy rules for contributors
 - No analytics, ads, crash reporting or any SDK that sends data off the phone.

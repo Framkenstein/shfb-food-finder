@@ -14,6 +14,9 @@ import type { ViveryData, ViveryLocation, ViveryProgram } from './accessfood/raw
 import { mapVivery } from './accessfood/mapper';
 import sample from './mock/vivery-sample.json';
 
+/** Wrapped because browsers refuse `fetch` when it is called as a method (this.fetchImpl(...)). */
+const webFetch: typeof fetch = (...a) => fetch(...a);
+
 export interface SiteSource {
   /** Must reject (not return empty) on network or server failure, so the cache keeps the last good copy. */
   fetchFeed(signal?: AbortSignal): Promise<Feed>;
@@ -47,7 +50,7 @@ export const VIVERY_DEFAULTS: Omit<ViveryConfig, 'apiKey'> = {
 /** Vivery API client: GET /api/public/token with header api_key, then OData lists with that token. */
 export class ViverySource implements SiteSource {
   private token: string | null = null;
-  constructor(private cfg: ViveryConfig, private fetchImpl: typeof fetch = fetch) {}
+  constructor(private cfg: ViveryConfig, private fetchImpl: typeof fetch = webFetch) {}
 
   private async auth(signal?: AbortSignal): Promise<string> {
     if (this.token) return this.token;
@@ -89,7 +92,7 @@ export class ViverySource implements SiteSource {
 }
 
 export class SnapshotSource implements SiteSource {
-  constructor(private url: string, private fetchImpl: typeof fetch = fetch) {}
+  constructor(private url: string, private fetchImpl: typeof fetch = webFetch) {}
   async fetchFeed(signal?: AbortSignal): Promise<Feed> {
     // No cookies, no identifiers, no query string about the person.
     const res = await this.fetchImpl(this.url, { signal, credentials: 'omit', headers: { Accept: 'application/json' } });
