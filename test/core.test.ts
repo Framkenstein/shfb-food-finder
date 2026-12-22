@@ -213,6 +213,11 @@ describe('Vivery edge cases', () => {
     expect(mapVivery({ locations: [loc()], programs: [prog()] }, { networkId: 12 }).feed.sites).toHaveLength(0);
     expect(mapVivery({ locations: [loc()], programs: [prog()] }, { networkId: 75 }).feed.sites).toHaveLength(1);
   });
+  it('leaves out sites far outside the county (a stray Illinois record was in the live data)', () => {
+    const r = mapVivery({ locations: [loc({ Latitude: 41.61, Longitude: -87.65 })], programs: [prog()] });
+    expect(r.skipped[0].reason).toBe('outside Santa Cruz County');
+    expect(mapVivery({ locations: [loc({ Latitude: 36.905, Longitude: -121.747 })], programs: [prog()] }).feed.sites).toHaveLength(1); // Pajaro
+  });
   it('counts hours it cannot show, and skips non-food programs', () => {
     const r = mapVivery({ locations: [loc()], programs: [prog({ LocationServiceSchedules: [{ Day: 'Tuesday', OpenTime: '9:00AM', CloseTime: '10:00AM', FrequencyType: 'Every Other Week', Frequency: '' }] })] });
     expect(r.feed.sites[0].sessions[0].everyOtherWeek).toBe(true);
