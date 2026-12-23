@@ -18,7 +18,9 @@
     "react-native": "0.88.2",
     "react-native-maps": "1.29.11",
     "react-native-safe-area-context": "~5.11.1",
-    "react-native-screens": "~4.31.0"
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
@@ -33,7 +35,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "strings": "python3 -I scripts/strings.py src/core/i18n review/spanish-review.csv",
-    "bundle-feed": "vite-node scripts/bundle-feed.ts"
+    "bundle-feed": "vite-node scripts/bundle-feed.ts",
+    "build:web": "expo export -p web --output-dir dist && node scripts/finish-web.mjs dist $WEB_BASE_URL"
   },
   "private": true
 }

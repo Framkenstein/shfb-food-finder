@@ -11,6 +11,9 @@ export function rows(sites: Site[], now: Date, from: { lat: number; lon: number 
     .map(site => ({ site, status: siteStatus(site, now), dist: miles(from.lat, from.lon, site.lat, site.lon) }));
 }
 
+/** "12 Main St, Watsonville", or just the town when Vivery has no street. */
+export const place = (s: Site) => [s.address.line1, s.address.city].filter(Boolean).join(', ');
+
 /** Open sites nearest first; the rest by soonest opening, then distance. */
 export function split(list: Row[]) {
   const open = list.filter(r => r.status.state === 'open').sort((a, b) => a.dist - b.dist);

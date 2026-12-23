@@ -18,8 +18,9 @@ export function Header() {
     <View style={[s.header, { paddingTop: insets.top + 6, backgroundColor: c.bg }]}>
       <View style={{ flex: 1, flexDirection: 'row' }}>
         {/* Logo from the Second Harvest brand toolkit. White pad in dark mode so the colors read. */}
-        <Image source={require('../../assets/logo.png')} accessibilityLabel={t('a11y.logo')} accessibilityRole="image"
-          style={{ width: 62, height: 58, resizeMode: 'contain', backgroundColor: dark ? '#fff' : 'transparent', borderRadius: 12 }} />
+        <View style={dark && { backgroundColor: '#fff', borderRadius: 12, padding: 4 }}>
+          <Image source={require('../../assets/logo.png')} accessibilityLabel={t('a11y.logo')} accessibilityRole="image" style={{ width: 62, height: 58, resizeMode: 'contain' }} />
+        </View>
       </View>
       <View accessibilityRole="radiogroup" accessibilityLabel={t('a11y.langSwitch')} style={[s.lang, { borderColor: c.line }]}>
         {(['en', 'es'] as const).map(l => (

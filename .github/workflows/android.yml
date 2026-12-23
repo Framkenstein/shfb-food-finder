@@ -1,0 +1,94 @@
+# Builds "Food Finder Test", an Android app anyone can install from the
+# "android-test" release, after checking that it opens on an emulator.
+# Signed with the public debug key: for testing only, never for Google Play.
+name: Android test app
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      APP_VARIANT: test
+      BUILD_NUMBER: ${{ github.run_number }}
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+          cache-dependency-path: package-lock.json # android/ is generated later, so it has no files to hash yet
+      # On pull requests, reuse the app if nothing in it changed (a build takes about 15 minutes).
+      - uses: actions/cache/restore@v4
+        id: built
+        if: github.event_name == 'pull_request'
+        with:
+          path: out/food-finder-test.apk
+          key: apk-${{ hashFiles('src/**', 'assets/**', 'locales/**', 'app.json', 'app.config.ts', 'package-lock.json', 'react-native.config.js') }}
+      - name: Prepare the Android project
+        if: steps.built.outputs.cache-hit != 'true'
+        run: |
+          npm ci
+          npm run bundle-feed
+          npx expo prebuild --platform android --no-install
+      - name: Build
+        if: steps.built.outputs.cache-hit != 'true'
+        working-directory: android
+        run: ./gradlew :app:assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a,x86_64
+      - name: Collect the app
+        if: steps.built.outputs.cache-hit != 'true'
+        run: mkdir -p out && cp android/app/build/outputs/apk/release/app-release.apk out/food-finder-test.apk && ls -la out
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'pull_request' && steps.built.outputs.cache-hit != 'true'
+        with:
+          path: out/food-finder-test.apk
+          key: ${{ steps.built.outputs.cache-primary-key }}
+      - name: Privacy check on the finished app
+        run: |
+          apk="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          "$apk/aapt" dump badging out/food-finder-test.apk | grep -E "^package|dkVersion|uses-permission|application-label:"
+          if "$apk/aapt" dump permissions out/food-finder-test.apk | grep -E "FINE_LOCATION|BACKGROUND_LOCATION|AD_ID"; then echo "Unexpected permission"; exit 1; fi
+      - name: Open it on an emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          bash scripts/android-smoke.sh out/food-finder-test.apk out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-test
+          path: out
+          retention-days: 14
+  publish:
+    needs: build
+    # Pull requests from forks never get to publish.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android-test
+          path: out
+      - name: Update the android-test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view android-test >/dev/null 2>&1 || gh release create android-test --prerelease --target "$GITHUB_SHA" \
+            --title "Android test app" --notes "Food Finder Test, for trying the app on an Android phone. Not the Google Play version. Download food-finder-test.apk on the phone and open it."
+          gh release upload android-test out/food-finder-test.apk out/*.png --clobber
