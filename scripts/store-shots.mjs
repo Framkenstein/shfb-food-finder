@@ -9,7 +9,7 @@ import { join } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const CAPTIONS = {
-  list: { en: 'Find open food sites near you', es: 'Encuentre comida cerca de usted' },
+  list: { en: 'Find food near you', es: 'Encuentre comida cerca de usted' },
   map: { en: 'See every food site on the map', es: 'Vea todos los lugares en el mapa' },
   site: { en: 'Hours, directions and what to know', es: 'Horarios, cómo llegar y qué debe saber' },
   help: { en: 'Call for help finding food', es: 'Llame para encontrar comida' },
