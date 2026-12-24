@@ -1,0 +1,48 @@
+# What the iPhone check does. Also produces the App Store screenshots, in both languages.
+appId: org.thefoodbank.foodfinder
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: Choose a town instead
+    timeout: 60000
+- tapOn: Choose a town instead
+- extendedWaitUntil:
+    visible: Choose a town
+    timeout: 10000
+- tapOn: Watsonville
+- extendedWaitUntil:
+    visible: .*Near Watsonville.*
+    timeout: 20000
+- tapOn: All
+- waitForAnimationToEnd
+- takeScreenshot: en-1-list
+- tapOn:
+    text: .*mi away\.
+    index: 0
+- extendedWaitUntil:
+    visible: Directions.*
+    timeout: 10000
+- takeScreenshot: en-2-site
+- tapOn: .*Back
+- tapOn: Map.*
+- waitForAnimationToEnd
+- takeScreenshot: en-3-map
+- tapOn: Get help.*
+- waitForAnimationToEnd
+- takeScreenshot: en-4-help
+- tapOn: ES
+- waitForAnimationToEnd
+- takeScreenshot: es-4-help
+- tapOn: Buscar comida.*
+- waitForAnimationToEnd
+- takeScreenshot: es-1-list
+- tapOn: Mapa.*
+- waitForAnimationToEnd
+- takeScreenshot: es-3-map
+# Close it fully and open it again: the town and language are remembered.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: .*Cerca de Watsonville.*
+    timeout: 20000

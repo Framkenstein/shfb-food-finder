@@ -44,6 +44,14 @@ adb shell input swipe 700 1200 400 1000 400; tap 'Zoom in'; sleep 1; shot 4-map-
 tap '(Find food|.*Find food)'; see 'Near Watsonville'
 tap '[^"]+ mi away\.'; see 'Directions'; shot 5-site
 
+# The same in Spanish, for the Spanish store page.
+adb shell input keyevent KEYCODE_BACK; see 'Near Watsonville'
+tap 'ES'; see 'Cerca de Watsonville'; shot es-1-list
+tap '(Mapa|.*Mapa)'; see 'Acercar'; sleep 1; shot es-2-map
+tap '(Buscar comida|.*Buscar comida)'; see 'Cerca de Watsonville'
+tap '[^"]+ A [0-9.]+ mi\.'; see 'Cómo llegar'; shot es-3-site
+adb shell input keyevent KEYCODE_BACK; tap 'EN'; see 'Near Watsonville'
+
 # No signal: close it fully, cut the network, open it again.
 adb shell cmd connectivity airplane-mode enable
 adb shell am force-stop $pkg
