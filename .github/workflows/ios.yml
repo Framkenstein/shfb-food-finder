@@ -1,0 +1,83 @@
+# Builds the real iPhone app, uses it on a simulated iPhone, and saves the
+# screenshots (also the right size for the App Store) to the "ios-test" release.
+# No Apple account needed: simulator apps aren't signed.
+name: iPhone app check
+on:
+  pull_request:
+    paths: ['src/**', 'assets/**', 'locales/**', 'app.json', 'app.config.ts', 'package-lock.json', 'scripts/ios-flow.yaml', '.github/workflows/ios.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      BUILD_NUMBER: ${{ github.run_number }}
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Choose Xcode (Expo SDK 58 needs 26.4 or newer)
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+      - run: npm ci
+      - run: npm run bundle-feed
+      - run: npx expo prebuild --platform ios --no-install
+      - run: pod install
+        working-directory: ios
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild -workspace ios/FoodFinder.xcworkspace -scheme FoodFinder -configuration Release -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 \
+            || { grep -E "error:|BUILD FAILED" build.log | head -40; tail -40 build.log; exit 1; }
+          plutil -p build/Build/Products/Release-iphonesimulator/FoodFinder.app/Info.plist | grep -E "UsageDescription|Version|Encryption|DeviceFamily"
+      - name: Use it on a simulated iPhone
+        run: |
+          curl -fsSL -o /tmp/maestro.zip https://github.com/mobile-dev-inc/maestro/releases/latest/download/maestro.zip
+          unzip -q /tmp/maestro.zip -d /tmp/maestro
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r in sorted(json.load(sys.stdin)['devices'].items()) for d in r[1] if d['name'].endswith('Pro Max')][-1])")
+          xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
+          xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
+          xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/FoodFinder.app
+          mkdir -p out && cd out
+          "$(find /tmp/maestro -path '*/bin/maestro' | head -1)" --device "$id" test --debug-output debug ../scripts/ios-flow.yaml || { xcrun simctl io "$id" screenshot failed.png; exit 1; }
+          sips -g pixelWidth -g pixelHeight ./*.png | head -4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-test
+          path: out
+          retention-days: 14
+  publish:
+    needs: check
+    if: always() && needs.check.result != 'cancelled' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ios-test
+          path: out
+      - name: Update the ios-test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view ios-test >/dev/null 2>&1 || gh release create ios-test --prerelease --target "$GITHUB_SHA" \
+            --title "iPhone app screenshots" --notes "Screenshots from the automatic iPhone check. Nothing here can be installed."
+          gh release upload ios-test out/*.png --clobber

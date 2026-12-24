@@ -1,0 +1,111 @@
+# Builds the store versions. Run by hand: Actions > Store release > Run workflow.
+#  - Android: makes a signed .aab to upload in Google Play Console.
+#      Secrets: ANDROID_UPLOAD_KEYSTORE (base64), ANDROID_UPLOAD_PASSWORD
+#  - iPhone: signs with Apple's cloud signing and sends the build to TestFlight.
+#      Secrets: ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID (App Store Connect team key, Admin), APPLE_TEAM_ID
+# On pull requests that touch this file it does a practice run: a throwaway
+# Android key, an unsigned iPhone build, and nothing is uploaded anywhere.
+name: Store release
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        options: [android, ios, both]
+        default: both
+  pull_request:
+    paths: ['.github/workflows/release.yml']
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  EXPO_NO_TELEMETRY: '1'
+  BUILD_NUMBER: ${{ github.run_number }}
+  PRACTICE: ${{ github.event_name == 'pull_request' }}
+jobs:
+  android:
+    if: github.event_name == 'pull_request' || inputs.platform != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+          cache-dependency-path: package-lock.json
+      - run: npm ci && npm test && npm run bundle-feed
+      - run: npx expo prebuild --platform android --no-install
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_UPLOAD_KEYSTORE }}
+          PASSWORD: ${{ secrets.ANDROID_UPLOAD_PASSWORD }}
+        run: |
+          ks="$RUNNER_TEMP/upload.jks"
+          if [ "$PRACTICE" = true ]; then
+            PASSWORD=practice-only
+            keytool -genkeypair -keystore "$ks" -alias upload -storepass "$PASSWORD" -keyalg RSA -keysize 2048 -validity 2 -dname CN=practice
+          else
+            [ -n "$KEYSTORE" ] && [ -n "$PASSWORD" ] || { echo "::error::Add the ANDROID_UPLOAD_KEYSTORE and ANDROID_UPLOAD_PASSWORD secrets first"; exit 1; }
+            echo "$KEYSTORE" | base64 -d > "$ks"
+          fi
+          # A Gradle properties file, so the password never appears in a command line.
+          { echo "android.injected.signing.store.file=$ks"; echo "android.injected.signing.store.password=$PASSWORD"
+            echo "android.injected.signing.key.alias=upload"; echo "android.injected.signing.key.password=$PASSWORD"; } >> android/gradle.properties
+      - name: Build
+        working-directory: android
+        run: ./gradlew :app:bundleRelease --no-daemon
+      - name: Check it is signed with our key, not the debug key
+        run: |
+          mkdir out && cp android/app/build/outputs/bundle/release/app-release.aab out/food-finder.aab
+          keytool -printcert -jarfile out/food-finder.aab | tee /tmp/cert; ! grep -q "Android Debug" /tmp/cert
+          [ "$PRACTICE" != true ] || grep -q "CN=practice" /tmp/cert
+      - uses: actions/upload-artifact@v4
+        if: env.PRACTICE != 'true'
+        with: { name: google-play, path: out/food-finder.aab }
+  ios:
+    if: github.event_name == 'pull_request' || inputs.platform != 'android'
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)" && xcodebuild -version
+      - run: npm ci && npm test && npm run bundle-feed
+      - run: npx expo prebuild --platform ios --no-install && cd ios && pod install
+      - name: Practice build, unsigned
+        if: env.PRACTICE == 'true'
+        run: |
+          xcodebuild archive -workspace ios/FoodFinder.xcworkspace -scheme FoodFinder -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/app.xcarchive CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -30; tail -30 build.log; exit 1; }
+          ls build/app.xcarchive/Products/Applications
+      - name: Build, sign and send to TestFlight
+        if: env.PRACTICE != 'true'
+        env:
+          KEY: ${{ secrets.ASC_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          [ -n "$KEY" ] && [ -n "$KEY_ID" ] && [ -n "$ISSUER" ] && [ -n "$TEAM" ] || { echo "::error::Add the ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID secrets first"; exit 1; }
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.p8"
+          auth=(-allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/key.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER")
+          xcodebuild archive -workspace ios/FoodFinder.xcworkspace -scheme FoodFinder -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/app.xcarchive DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic "${auth[@]}" > build.log 2>&1 || { grep -E "error:" build.log | head -30; exit 1; }
+          cat > export.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/app.xcarchive -exportOptionsPlist export.plist -exportPath build/out "${auth[@]}"
+      - if: always()
+        run: rm -f "$RUNNER_TEMP/key.p8"
