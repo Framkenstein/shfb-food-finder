@@ -18,7 +18,7 @@ The Second Harvest Food Finder app is provided free by Second Harvest Food Bank 
 
 **Calls, directions and sharing.** When you tap to call, get directions or share a site, the app opens your phone's own phone, maps or messaging app. What happens there is covered by those apps' own policies.
 
-**Settings.** Your language and text-size choices, and the town you picked, are saved only on your phone. Deleting the app deletes them.
+**Settings.** Your language, text-size and dark mode choices, and the town you picked, are saved only on your phone. Deleting the app deletes them.
 
 **Children.** The app collects no information from anyone, including children.
 
@@ -40,7 +40,7 @@ La aplicación Second Harvest Food Finder es gratuita y la ofrece Second Harvest
 
 **Llamadas, indicaciones y compartir.** Cuando toca para llamar, obtener indicaciones o compartir un sitio, la aplicación abre las aplicaciones de teléfono, mapas o mensajes de su teléfono. Lo que pasa allí se rige por las políticas de esas aplicaciones.
 
-**Configuración.** Su idioma, tamaño de letra y el pueblo que eligió se guardan solo en su teléfono. Si borra la aplicación, se borran.
+**Configuración.** Su idioma, tamaño de letra, modo oscuro y el pueblo que eligió se guardan solo en su teléfono. Si borra la aplicación, se borran.
 
 **Niños.** La aplicación no recopila información de nadie, incluidos los niños.
 

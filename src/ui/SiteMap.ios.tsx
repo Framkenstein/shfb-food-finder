@@ -6,9 +6,9 @@ import type { SiteMapProps } from './SiteMap';
 
 /** Apple Maps: built into the phone, no key and no account. */
 export function SiteMap({ list, onSelect }: SiteMapProps) {
-  const { colors: c, t, lang } = useApp();
+  const { colors: c, dark, t, lang } = useApp();
   return (
-    <MapView style={{ flex: 1 }} accessibilityLabel={t('map.label')}
+    <MapView style={{ flex: 1 }} userInterfaceStyle={dark ? 'dark' : 'light'} accessibilityLabel={t('map.label')}
       initialRegion={{ latitude: 37.0, longitude: -121.95, latitudeDelta: 0.35, longitudeDelta: 0.45 }}>
       {list.map(x => (
         <Marker key={x.site.id} coordinate={{ latitude: x.site.lat, longitude: x.site.lon }}

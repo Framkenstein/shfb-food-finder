@@ -117,6 +117,8 @@
   "more.languageSub": "Ver la aplicación en español",
   "more.largeText": "Large text",
   "more.largeTextSub": "Make all text bigger",
+  "more.darkMode": "Dark mode",
+  "more.darkModeSub": "Matches your phone until you change it",
   "more.privacyTitle": "Your privacy",
   "more.privacy": "This app collects nothing. There is no account and no tracking. Your location is only used on your phone to sort sites by distance.",
   "more.privacyLink": "Read the privacy policy",

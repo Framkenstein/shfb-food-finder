@@ -9,3 +9,9 @@ export const dark: typeof light = {
   green: '#4fd19a', greenSoft: '#0f3324', orange: '#f3a173', orangeSoft: '#3a2214', onGreen: '#062016', closedPin: '#6b756f',
 };
 export type Colors = typeof light;
+
+/** 'auto' follows the phone; the others are set with the Dark mode switch. */
+export type Theme = 'auto' | 'light' | 'dark';
+export const isDark = (theme: Theme, phoneDark: boolean) => (theme === 'auto' ? phoneDark : theme === 'dark');
+/** Switching back to what the phone uses goes back to following the phone. */
+export const themeFor = (wantDark: boolean, phoneDark: boolean): Theme => (wantDark === phoneDark ? 'auto' : wantDark ? 'dark' : 'light');

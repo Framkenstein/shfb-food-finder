@@ -126,6 +126,8 @@ S = [
 ("more.languageSub","Language row subtitle (in the OTHER language)","Ver la aplicación en español","View the app in English"),
 ("more.largeText","Row title","Large text","Letra grande"),
 ("more.largeTextSub","Row subtitle","Make all text bigger","Agrandar todo el texto"),
+("more.darkMode","Row title","Dark mode","Modo oscuro"),
+("more.darkModeSub","Row subtitle","Matches your phone until you change it","Igual que su teléfono hasta que lo cambie"),
 ("more.privacyTitle","Privacy box heading","Your privacy","Su privacidad"),
 ("more.privacy","Privacy box","This app collects nothing. There is no account and no tracking. Your location is only used on your phone to sort sites by distance.","Esta aplicación no recopila nada. No hay cuenta ni rastreo. Su ubicación solo se usa en su teléfono para ordenar los sitios por distancia."),
 ("more.privacyLink","Link to full privacy policy","Read the privacy policy","Leer la política de privacidad"),

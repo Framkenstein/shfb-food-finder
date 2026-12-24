@@ -17,7 +17,7 @@ export default function More() {
   const Toggle = ({ title, sub, on, set }: { title: string; sub: string; on: boolean; set(v: boolean): void }) => (
     <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 12, borderTopWidth: 1, borderTopColor: c.line }}>
       <View style={{ flex: 1 }}><Text style={{ fontWeight: '600', fontSize: fs(16), color: c.ink }}>{title}</Text><Text style={{ color: c.mute, fontSize: fs(13) }}>{sub}</Text></View>
-      <Switch value={on} onValueChange={set} accessibilityLabel={title} trackColor={{ true: c.green }} />
+      <Switch value={on} onValueChange={set} accessibilityLabel={title} trackColor={{ false: c.closedPin, true: c.green }} />
     </View>
   );
   return (
@@ -35,6 +35,7 @@ export default function More() {
         <LinkRow title={t('more.events')} sub={t('more.eventsSub')} onPress={() => openWeb(LINKS.events)} />
         <Toggle title={t('more.language')} sub={t('more.languageSub')} on={lang === 'es'} set={v => app.setLang(v ? 'es' : 'en')} />
         <Toggle title={t('more.largeText')} sub={t('more.largeTextSub')} on={app.big} set={app.setBig} />
+        <Toggle title={t('more.darkMode')} sub={t('more.darkModeSub')} on={app.dark} set={app.setDark} />
         <View style={{ margin: 18, padding: 16, borderRadius: 16, borderWidth: 1, borderColor: c.line, gap: 6 }}>
           <Text accessibilityRole="header" style={{ fontWeight: '700', fontSize: fs(16), color: c.ink }}>🔒 {t('more.privacyTitle')}</Text>
           <Text style={{ fontSize: fs(14), color: c.ink }}>{t('more.privacy')}</Text>

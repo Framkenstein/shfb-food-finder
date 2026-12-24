@@ -11,8 +11,7 @@ import { callNumber } from './actions';
 export function useFs() { const { big } = useApp(); return (n: number) => Math.round(n * (big ? 1.2 : 1)); }
 
 export function Header() {
-  const { colors: c, lang, setLang, t } = useApp();
-  const dark = c.bg !== '#ffffff';
+  const { colors: c, dark, lang, setLang, t } = useApp();
   const insets = useSafeAreaInsets();
   return (
     <View style={[s.header, { paddingTop: insets.top + 6, backgroundColor: c.bg }]}>
