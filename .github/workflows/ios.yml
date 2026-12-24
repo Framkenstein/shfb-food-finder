@@ -21,6 +21,8 @@ jobs:
       EXPO_NO_TELEMETRY: '1'
       BUILD_NUMBER: ${{ github.run_number }}
       MAESTRO_CLI_NO_ANALYTICS: '1'
+      # GitHub's Macs are slow to start the test driver the first time.
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
     steps:
       - id: started
         run: echo yes=true >> "$GITHUB_OUTPUT"
