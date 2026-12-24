@@ -1,6 +1,9 @@
 # Privacy policy: Second Harvest Food Finder app
 
-*Draft for the food bank to review and publish on thefoodbank.org. Both app stores need a public URL for this page. Have the food bank's counsel or privacy contact check it before launch.*
+*Draft for the food bank to review and publish on thefoodbank.org. Both app stores need a public URL for this page. Have the food bank's counsel or privacy contact check it before launch. The Donor Privacy Policy on thefoodbank.org covers donors only, not this app.*
+
+<!-- This page is published with the web version of the app only after the food bank approves it:
+     remove the "Draft" line above and the last line about review, fill in the effective date in both languages, then set LINKS.privacy in src/config.ts. -->
 
 **Effective date:** [date of first release]
 
@@ -14,7 +17,7 @@ The Second Harvest Food Finder app is provided free by Second Harvest Food Bank 
 
 **No tracking.** The app has no advertising, no analytics and no tracking tools. It does not use cookies.
 
-**What the app downloads.** The app downloads a public list of food sites, with their addresses and hours, so it can work without a signal. That download carries no information about you.
+**What the app downloads.** The app downloads a public list of food sites, with their addresses and hours, so it can work without a signal. That download carries no information about you. As with any website, GitHub, the company that hosts the list, can see your phone's internet address. We do not receive it.
 
 **Calls, directions and sharing.** When you tap to call, get directions or share a site, the app opens your phone's own phone, maps or messaging app. What happens there is covered by those apps' own policies.
 
@@ -24,9 +27,11 @@ The Second Harvest Food Finder app is provided free by Second Harvest Food Bank 
 
 **Changes.** If this policy changes, we will post the new version on this page with a new effective date.
 
-**Questions.** Call the Community Food Hotline at 831-662-0991, or write to Second Harvest Food Bank Santa Cruz County, [mailing address].
+**Questions.** Call the Community Food Hotline at 831-662-0991, or write to Second Harvest Food Bank Santa Cruz County, 800 Ohlone Parkway, Watsonville, CA 95076.
 
 ## Español
+
+**Fecha de vigencia:** [fecha del primer lanzamiento]
 
 La aplicación Second Harvest Food Finder es gratuita y la ofrece Second Harvest Food Bank del condado de Santa Cruz. Le ayuda a encontrar sitios de distribución de alimentos cerca de usted.
 
@@ -36,7 +41,7 @@ La aplicación Second Harvest Food Finder es gratuita y la ofrece Second Harvest
 
 **Sin rastreo.** La aplicación no tiene publicidad, análisis ni herramientas de rastreo. No usa cookies.
 
-**Lo que descarga la aplicación.** La aplicación descarga una lista pública de sitios de comida, con sus direcciones y horarios, para que funcione sin señal. Esa descarga no lleva ninguna información sobre usted.
+**Lo que descarga la aplicación.** La aplicación descarga una lista pública de sitios de comida, con sus direcciones y horarios, para que funcione sin señal. Esa descarga no lleva ninguna información sobre usted. Como en cualquier sitio web, GitHub, la empresa que aloja la lista, puede ver la dirección de internet de su teléfono. Nosotros no la recibimos.
 
 **Llamadas, indicaciones y compartir.** Cuando toca para llamar, obtener indicaciones o compartir un sitio, la aplicación abre las aplicaciones de teléfono, mapas o mensajes de su teléfono. Lo que pasa allí se rige por las políticas de esas aplicaciones.
 
@@ -46,6 +51,6 @@ La aplicación Second Harvest Food Finder es gratuita y la ofrece Second Harvest
 
 **Cambios.** Si esta política cambia, publicaremos la nueva versión en esta página con una nueva fecha de vigencia.
 
-**Preguntas.** Llame a la Línea de Ayuda Alimentaria al 831-662-0991 o escriba a Second Harvest Food Bank del condado de Santa Cruz, [dirección postal].
+**Preguntas.** Llame a la Línea de Ayuda Alimentaria al 831-662-0991 o escriba a Second Harvest Food Bank del condado de Santa Cruz, 800 Ohlone Parkway, Watsonville, CA 95076.
 
 *Spanish needs the same fluent review as the app strings.*
