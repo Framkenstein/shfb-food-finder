@@ -59,9 +59,11 @@ jobs:
           xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
           xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           xcrun simctl install "$id" build/Build/Products/Release-iphonesimulator/FoodFinder.app
-          mkdir -p out && cd out
-          "$(find /tmp/maestro -path '*/bin/maestro' | head -1)" --device "$id" test --debug-output debug ../scripts/ios-flow.yaml || { xcrun simctl io "$id" screenshot failed.png; exit 1; }
-          sips -g pixelWidth -g pixelHeight ./*.png | head -4
+          mkdir -p out
+          "$(find /tmp/maestro -path '*/bin/maestro' | head -1)" --device "$id" test --test-output-dir "$PWD/run" scripts/ios-flow.yaml || { xcrun simctl io "$id" screenshot out/failed.png; exit 1; }
+          find run -name 'e[ns]-*.png' -exec cp {} out/ \;
+          ls out/en-1-list.png out/es-3-map.png
+          sips -g pixelWidth -g pixelHeight out/en-1-list.png
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -87,4 +89,5 @@ jobs:
         run: |
           gh release view ios-test >/dev/null 2>&1 || gh release create ios-test --prerelease --target "$GITHUB_SHA" \
             --title "iPhone app screenshots" --notes "Screenshots from the automatic iPhone check. Nothing here can be installed."
+          gh release delete-asset ios-test failed.png --yes 2>/dev/null || true # from an earlier failed run
           gh release upload ios-test out/*.png --clobber
