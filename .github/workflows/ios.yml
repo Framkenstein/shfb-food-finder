@@ -14,12 +14,16 @@ concurrency:
 jobs:
   check:
     runs-on: macos-26
+    outputs:
+      started: ${{ steps.started.outputs.yes }}
     timeout-minutes: 90
     env:
       EXPO_NO_TELEMETRY: '1'
       BUILD_NUMBER: ${{ github.run_number }}
       MAESTRO_CLI_NO_ANALYTICS: '1'
     steps:
+      - id: started
+        run: echo yes=true >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -64,7 +68,8 @@ jobs:
           retention-days: 14
   publish:
     needs: check
-    if: always() && needs.check.result != 'cancelled' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    # Also after a failed check, to show the screenshot. Not when GitHub had no Mac free to run it.
+    if: always() && needs.check.outputs.started == 'true' && needs.check.result != 'cancelled' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write
