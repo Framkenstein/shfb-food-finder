@@ -17,6 +17,9 @@ trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
 noboot() { echo "The emulator did not start:"; tail -40 /tmp/emulator.log; exit 1; }
 timeout 120 adb wait-for-device || noboot
 timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || noboot
+# A slow emulator's own home screen can put an "isn't responding" box over the app. Trouble in the app itself is
+# still caught: every step needs its text on screen, and the end of this script looks for crashes and freezes.
+adb shell settings put global hide_error_dialogs 1
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell input keyevent 82
@@ -58,4 +61,5 @@ adb shell am force-stop $pkg
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null
 see 'Near Watsonville'; see 'mi away'; shot 6-no-signal
 if adb logcat -d | grep -E "FATAL EXCEPTION"; then fail "the app crashed"; fi
+if adb logcat -d | grep -F "ANR in $pkg"; then fail "the app froze"; fi
 echo "All checks passed"
