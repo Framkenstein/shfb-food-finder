@@ -16,6 +16,9 @@ Everything to paste into Google Play Console and App Store Connect. The text its
 | Privacy policy | **needs the published page** (`docs/privacy-policy.md`) | same |
 | Pictures | `store/google-play/` | `store/app-store/` |
 
+The pictures come from the test runs: download the screenshots from the `android-test` or `ios-test` release and run
+`node scripts/store-shots.mjs <android|ios> <folder>`. The Spanish captions still need the food bank's review.
+
 ## Privacy answers
 
 The app sends nothing about the person. Its only request is a download of the public site list.
