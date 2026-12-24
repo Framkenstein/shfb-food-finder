@@ -55,7 +55,8 @@ jobs:
             echo "$KEYSTORE" | base64 -d > "$ks"
           fi
           # A Gradle properties file, so the password never appears in a command line.
-          { echo "android.injected.signing.store.file=$ks"; echo "android.injected.signing.store.password=$PASSWORD"
+          # The first echo matters: the generated file has no line break at its end.
+          { echo; echo "android.injected.signing.store.file=$ks"; echo "android.injected.signing.store.password=$PASSWORD"
             echo "android.injected.signing.key.alias=upload"; echo "android.injected.signing.key.password=$PASSWORD"; } >> android/gradle.properties
       - name: Build
         working-directory: android
