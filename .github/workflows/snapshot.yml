@@ -41,4 +41,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      # GitHub sometimes can't find the upload from the step above for a short while. Wait and try once more;
+      # the run still fails if the second try does.
       - uses: actions/deploy-pages@v4
+        id: deploy
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 90
+      - if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
