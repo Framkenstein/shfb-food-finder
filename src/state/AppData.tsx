@@ -1,5 +1,5 @@
 /**
- * App-wide state: site data (with offline cache), language, text size, and
+ * App-wide state: site data (with offline cache), language, text size, dark mode, and
  * where to measure distance from. Location is held in memory only, rounded,
  * and never saved or sent. Only the town choice and settings are saved.
  */
@@ -15,7 +15,7 @@ import { t as translate, type Key } from '../core/i18n';
 import type { Feed, Lang } from '../core/types';
 import bundledJson from '../core/data/bundled.json';
 import { DATA_SOURCE, SNAPSHOT_URL } from '../config';
-import { light, dark, type Colors } from '../ui/theme';
+import { light, dark, isDark, themeFor, type Colors, type Theme } from '../ui/theme';
 
 const bundled = bundledJson as unknown as Feed;
 
@@ -26,7 +26,7 @@ function makeSource(): SiteSource {
 
 type Origin = { kind: 'device'; lat: number; lon: number } | { kind: 'town'; townId: string } | null;
 
-interface Prefs { lang: Lang; big: boolean; townId: string | null; askedLocation: boolean }
+interface Prefs { lang: Lang; big: boolean; theme: Theme; townId: string | null; askedLocation: boolean }
 const PREFS_KEY = 'shfb.prefs.v1';
 
 interface Ctx {
@@ -34,6 +34,7 @@ interface Ctx {
   refresh(): Promise<void>;
   lang: Lang; setLang(l: Lang): void; t(k: Key, v?: Record<string, string | number>): string;
   big: boolean; setBig(b: boolean): void;
+  dark: boolean; setDark(d: boolean): void;
   origin: Origin; originPoint: { lat: number; lon: number }; originLabel: string;
   needsLocationChoice: boolean; useDeviceLocation(): Promise<boolean>; chooseTown(id: string): void;
   /** Stop asking on open; distance falls back to Santa Cruz until a town is picked. */
@@ -51,11 +52,12 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
   const [stored, setStored] = useState<Stored>({ feed: bundled, savedAt: bundled.generatedAt });
   const [failed, setFailed] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
-  const [prefs, setPrefs] = useState<Prefs>({ lang: defaultLang, big: false, townId: null, askedLocation: false });
+  const [prefs, setPrefs] = useState<Prefs>({ lang: defaultLang, big: false, theme: 'auto', townId: null, askedLocation: false });
   const [prefsLoaded, setPrefsLoaded] = useState(false);
   const [origin, setOrigin] = useState<Origin>(null);
   const [now, setNow] = useState(new Date());
-  const scheme = useColorScheme();
+  const phoneDark = useColorScheme() === 'dark';
+  const dk = isDark(prefs.theme, phoneDark);
 
   const savePrefs = useCallback((p: Partial<Prefs>) => {
     setPrefs(prev => { const next = { ...prev, ...p }; AsyncStorage.setItem(PREFS_KEY, JSON.stringify(next)).catch(() => {}); return next; });
@@ -72,8 +74,7 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
   // Start: saved data and prefs first, then a background refresh if due.
   useEffect(() => {
     (async () => {
-      const s = await cache.load();
-      setStored(s);
+      // Prefs come first, so the first thing drawn has the right colors and language.
       try {
         const raw = await AsyncStorage.getItem(PREFS_KEY);
         if (raw) {
@@ -83,6 +84,8 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
         }
       } catch { /* defaults */ }
       setPrefsLoaded(true);
+      const s = await cache.load();
+      setStored(s);
       doRefresh(s, false);
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -125,13 +128,15 @@ export function AppDataProvider({ children }: { children: React.ReactNode }) {
       refresh: () => doRefresh(stored, true),
       lang: prefs.lang, setLang: l => savePrefs({ lang: l }), t: tr,
       big: prefs.big, setBig: b => savePrefs({ big: b }),
+      dark: dk, setDark: d => savePrefs({ theme: themeFor(d, phoneDark) }),
       origin, originPoint,
       originLabel: origin?.kind === 'device' ? tr('list.nearMe') : `${tr('list.near')} ${(town ?? fallback).name}`,
       needsLocationChoice: prefsLoaded && !prefs.askedLocation && !origin,
       useDeviceLocation, chooseTown, skipLocationChoice: () => savePrefs({ askedLocation: true }), now,
-      colors: scheme === 'dark' ? dark : light,
+      colors: dk ? dark : light,
     };
-  }, [stored, failed, refreshing, prefs, prefsLoaded, origin, now, scheme, doRefresh, savePrefs, useDeviceLocation, chooseTown]);
+  }, [stored, failed, refreshing, prefs, prefsLoaded, origin, now, phoneDark, dk, doRefresh, savePrefs, useDeviceLocation, chooseTown]);
 
+  if (!prefsLoaded) return null; // the splash screen stays up for this moment
   return <C.Provider value={value}>{children}</C.Provider>;
 }

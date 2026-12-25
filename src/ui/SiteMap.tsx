@@ -25,8 +25,7 @@ const BAY = project(36.86, -121.99);
 const MAIN_TOWNS = ['watsonville', 'santa-cruz', 'aptos', 'scotts-valley', 'boulder-creek', 'davenport'];
 
 export function SiteMap({ list, selected, onSelect }: SiteMapProps) {
-  const { colors: c, t, lang, origin } = useApp();
-  const dark = c.bg !== '#ffffff';
+  const { colors: c, dark, t, lang, origin } = useApp();
   const sea = dark ? '#16252e' : '#d5e8f1', land = dark ? '#1c221e' : '#f6f5ee', road = dark ? '#3c4640' : '#ffffff', edge = dark ? '#2b332e' : '#d3d0c0';
 
   const [size, setSize] = useState({ w: 0, h: 0 });
