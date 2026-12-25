@@ -8,6 +8,7 @@
 import { createHash } from 'node:crypto';
 import { cpSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { privacyPage } from './privacy-page.mjs';
 
 const [dir, base = ''] = process.argv.slice(2);
 if (!dir) throw new Error('usage: finish-web.mjs <export-dir> <base-url>');
@@ -20,6 +21,10 @@ writeFileSync(join(dir, 'manifest.json'), JSON.stringify({
   display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff',
   icons: [192, 512].map(n => ({ src: `${base}/icon-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })),
 }, null, 2));
+
+const policy = privacyPage(readFileSync('docs/privacy-policy.md', 'utf8'));
+if (policy) writeFileSync(join(dir, 'privacy.html'), policy);
+console.log(policy ? 'privacy.html published' : 'privacy policy is still a draft: not published');
 
 const page = join(dir, 'index.html');
 let html = readFileSync(page, 'utf8');
@@ -54,7 +59,7 @@ self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('/sites.json')) return;
   // Pages: newest version when there is signal, the saved one when there isn't (or it's slow).
-  if (e.request.mode === 'navigate') {
+  if (e.request.mode === 'navigate' && !u.pathname.endsWith('/privacy.html')) {
     const saved = () => caches.match(HOME);
     e.respondWith(Promise.race([
       fetch(e.request).then(r => (r.ok ? r : saved().then(s => s || r))),

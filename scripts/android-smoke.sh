@@ -17,6 +17,9 @@ trap 'adb emu kill >/dev/null 2>&1 || true' EXIT
 noboot() { echo "The emulator did not start:"; tail -40 /tmp/emulator.log; exit 1; }
 timeout 120 adb wait-for-device || noboot
 timeout 300 bash -c 'until [ "$(adb shell getprop sys.boot_completed | tr -d "\r")" = 1 ]; do sleep 3; done' || noboot
+# A slow emulator's own home screen can put an "isn't responding" box over the app. Trouble in the app itself is
+# still caught: every step needs its text on screen, and the end of this script looks for crashes and freezes.
+adb shell settings put global hide_error_dialogs 1
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell input keyevent 82
@@ -44,10 +47,19 @@ adb shell input swipe 700 1200 400 1000 400; tap 'Zoom in'; sleep 1; shot 4-map-
 tap '(Find food|.*Find food)'; see 'Near Watsonville'
 tap '[^"]+ mi away\.'; see 'Directions'; shot 5-site
 
+# The same in Spanish, for the Spanish store page.
+adb shell input keyevent KEYCODE_BACK; see 'Near Watsonville'
+tap 'ES'; see 'Cerca de Watsonville'; shot es-1-list
+tap '(Mapa|.*Mapa)'; see 'Acercar'; sleep 1; shot es-2-map
+tap '(Buscar comida|.*Buscar comida)'; see 'Cerca de Watsonville'
+tap '[^"]+ A [0-9.]+ mi\.'; see 'Cómo llegar'; shot es-3-site
+adb shell input keyevent KEYCODE_BACK; tap 'EN'; see 'Near Watsonville'
+
 # No signal: close it fully, cut the network, open it again.
 adb shell cmd connectivity airplane-mode enable
 adb shell am force-stop $pkg
 adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 >/dev/null
 see 'Near Watsonville'; see 'mi away'; shot 6-no-signal
 if adb logcat -d | grep -E "FATAL EXCEPTION"; then fail "the app crashed"; fi
+if adb logcat -d | grep -F "ANR in $pkg"; then fail "the app froze"; fi
 echo "All checks passed"
