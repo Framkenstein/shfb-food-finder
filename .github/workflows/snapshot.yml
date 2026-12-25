@@ -41,12 +41,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+          # A re-run keeps the first try's upload, and publishing refuses two with the same name.
+          name: github-pages-${{ github.run_attempt }}
       # GitHub sometimes can't find the upload from the step above for a short while. Wait and try once more;
       # the run still fails if the second try does.
       - uses: actions/deploy-pages@v4
         id: deploy
         continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
       - if: steps.deploy.outcome == 'failure'
         run: sleep 90
       - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
